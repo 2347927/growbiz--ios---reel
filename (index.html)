@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GrowBiz — The Power of Accountability (4K iOS Reel)</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    canvas {
+      height: 100vh;
+      width: auto;
+      aspect-ratio: 9 / 16;
+      background: #F2F3F7;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="2160" height="3840"></canvas>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const W = 2160, H = 3840;
+
+    const BG = '#F2F3F7';
+    const BLUE = '#0A84FF';
+    const MINT = '#30D158';
+    const CORAL = '#FF6B5E';
+    const INK = '#1D1D1F';
+    const MUTED = '#6E6E73';
+
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutExpo = (t) => t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t));
+    const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    function spring(t, duration = 0.75, damping = 6.2, freq = 10.5) {
+      if (t <= 0) return 0;
+      if (t >= duration) return 1;
+      const p = t / duration;
+      return 1 - Math.exp(-damping * p) * Math.cos(freq * p);
+    }
+
+    function roundRect(x, y, w, h, r, fill, shadowColor = 'rgba(15, 23, 42, 0.08)', blur = 65, offY = 24) {
+      ctx.save();
+      if (shadowColor) {
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = blur;
+        ctx.shadowOffsetY = offY;
+      }
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPerspectiveGrid(t, alpha = 0.45) {
+      ctx.save();
+      const horizonY = 2450;
+      const floorH = H - horizonY;
+
+      const shaftGrad = ctx.createLinearGradient(W * 0.2, 0, W * 0.8, horizonY);
+      shaftGrad.addColorStop(0, 'rgba(10, 132, 255, 0.09)');
+      shaftGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.45)');
+      shaftGrad.addColorStop(1, 'rgba(48, 209, 88, 0.06)');
+      ctx.fillStyle = shaftGrad;
+      ctx.fillRect(0, 0, W, horizonY);
+
+      const floorGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+      floorGrad.addColorStop(0, '#E8ECF4');
+      floorGrad.addColorStop(1, '#F2F3F7');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, horizonY, W, floorH);
+
+      ctx.strokeStyle = `rgba(10, 132, 255, ${alpha * 0.22})`;
+      ctx.lineWidth = 3;
+
+      const cols = 14;
+      for (let i = -cols; i <= cols; i++) {
+        const topX = W / 2 + i * 110;
+        const botX = W / 2 + i * 420;
+        ctx.beginPath();
+        ctx.moveTo(topX, horizonY);
+        ctx.lineTo(botX, H);
+        ctx.stroke();
+      }
+
+      const speed = (t * 0.35) % 1;
+      for (let r = 0; r < 12; r++) {
+        const p = Math.pow((r + speed) / 12, 1.85);
+        const y = horizonY + p * floorH;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawGlass3DBlock(x, y, size, colorMain, colorRim, angle = 0, label = '') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      ctx.fillStyle = 'rgba(10, 40, 90, 0.12)';
+      ctx.beginPath();
+      ctx.ellipse(0, size * 0.68, size * 0.62, size * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const grad = ctx.createLinearGradient(-size * 0.5, -size * 0.5, size * 0.5, size * 0.5);
+      grad.addColorStop(0, colorMain);
+      grad.addColorStop(0.55, colorRim);
+      grad.addColorStop(1, '#0051A8');
+
+      roundRect(-size / 2, -size / 2, size, size, size * 0.24, grad, 'rgba(10, 132, 255, 0.28)', 80, 30);
+
+      ctx.lineWidth = 8;
+      const borderGrad = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+      borderGrad.addColorStop(0, 'rgba(255,255,255,0.92)');
+      borderGrad.addColorStop(0.5, 'rgba(255,255,255,0.2)');
+      borderGrad.addColorStop(1, 'rgba(255,255,255,0.75)');
+      ctx.strokeStyle = borderGrad;
+      ctx.beginPath();
+      ctx.roundRect(-size / 2 + 4, -size / 2 + 4, size - 8, size - 8, size * 0.23);
+      ctx.stroke();
+
+      const specGrad = ctx.createLinearGradient(0, -size * 0.45, 0, 0);
+      specGrad.addColorStop(0, 'rgba(255,255,255,0.55)');
+      specGrad.addColorStop(1, 'rgba(255,255,255,0.0)');
+      ctx.fillStyle = specGrad;
+      ctx.beginPath();
+      ctx.roundRect(-size * 0.42, -size * 0.44, size * 0.84, size * 0.36, size * 0.16);
+      ctx.fill();
+
+      if (label) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(size * 0.42)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, 0, 8);
+      }
+      ctx.restore();
+    }
+
+    function drawCaption(words, highlightIndex, localT) {
+      ctx.save();
+      const y = 3340;
+      const pop = spring(localT, 0.35);
+      ctx.translate(W / 2, y + (1 - pop) * 16);
+
+      ctx.font = '700 66px Inter, -apple-system, sans-serif';
+      const fullText = words.join(' ');
+      const totalW = ctx.measureText(fullText).width + 130;
+
+      roundRect(-totalW / 2, -68, totalW, 136, 68, 'rgba(255, 255, 255, 0.94)', 'rgba(0,0,0,0.08)', 40, 12);
+
+      let cursorX = -(ctx.measureText(fullText).width) / 2;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+
+      words.forEach((w, idx) => {
+        ctx.fillStyle = idx === highlightIndex ? BLUE : INK;
+        ctx.fillText(w, cursorX, 2);
+        cursorX += ctx.measureText(w + ' ').width;
+      });
+      ctx.restore();
+    }
+
+    function drawTransitionFlash(progress) {
+      if (progress <= 0 || progress >= 1) return;
+      const alpha = Math.sin(progress * Math.PI) * 0.45;
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, `rgba(255,255,255,${alpha})`);
+      grad.addColorStop(0.5, `rgba(10,132,255,${alpha * 0.5})`);
+      grad.addColorStop(1, `rgba(255,255,255,${alpha})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    window.renderAtTime = function (t) {
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, W, H);
+
+      roundRect(780, 130, 600, 18, 9, '#DCE0E8', null);
+      roundRect(780, 130, Math.max(18, 600 * clamp(t / 47.0)), 18, 9, BLUE, null);
+
+      // SHOT 1 (0.0s - 7.8s): CHAOS & "ALONE"
+      if (t < 7.8) {
+        const lt = t;
+        const zoom = 1 + lt * 0.012;
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2);
+
+        const kProg = easeOutExpo(lt / 0.55);
+        ctx.save();
+        ctx.globalAlpha = kProg;
+        ctx.translate(W / 2, 430 + (1 - kProg) * 35);
+        ctx.font = 'italic 600 72px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = MUTED;
+        ctx.fillText('the quiet truth about ', -185, 0);
+        ctx.fillStyle = BLUE;
+        ctx.fillText('accountability', 395, 0);
+        ctx.restore();
+
+        const aProg = spring(lt - 0.15, 0.7);
+        ctx.save();
+        ctx.translate(W / 2, 860);
+        ctx.scale(0.85 + 0.15 * aProg, aProg);
+        const aloneGrad = ctx.createLinearGradient(0, -240, 0, 220);
+        aloneGrad.addColorStop(0, '#FFFFFF');
+        aloneGrad.addColorStop(0.35, '#8CC5FF');
+        aloneGrad.addColorStop(1, BLUE);
+        ctx.font = '400 470px Anton, Impact, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(10, 132, 255, 0.18)';
+        ctx.shadowBlur = 50;
+        ctx.fillStyle = aloneGrad;
+        ctx.fillText('ALONE', 0, 0);
+        ctx.restore();
+
+        const excuses = new Array(
+          { text: "I'll do it tomorrow", x: 540, y: 1420, rot: -0.09, d: 0.35 },
+          { text: "I work better alone", x: 1580, y: 1540, rot: 0.08, d: 0.6 },
+          { text: "No one's watching", x: 580, y: 1920, rot: 0.07, d: 0.85 },
+          { text: "Just one day off", x: 1560, y: 2080, rot: -0.08, d: 1.1 },
+          { text: "Next week for sure", x: 640, y: 2440, rot: -0.06, d: 1.35 },
+          { text: "Too busy right now", x: 1500, y: 2580, rot: 0.09, d: 1.6 }
+        );
+
+        const lineProg = clamp((lt - 0.4) / 1.8);
+        if (lineProg > 0) {
+          ctx.save();
+          ctx.strokeStyle = CORAL;
+          ctx.lineWidth = 10;
+          ctx.setLineDash(new Array(24, 16));
+          ctx.lineDashOffset = -lt * 90;
+          ctx.beginPath();
+          excuses.forEach((c, idx) => {
+            const dx = Math.sin(lt * 2.1 + idx) * 28;
+            const dy = Math.cos(lt * 1.8 + idx) * 24;
+            if (idx === 0) ctx.moveTo(c.x + dx, c.y + dy);
+            else ctx.bezierCurveTo(c.x - 220, c.y - 180, c.x + 220, c.y + 120, c.x + dx, c.y + dy);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        excuses.forEach((c, idx) => {
+          const s = spring(lt - c.d, 0.65);
+          if (s <= 0) return;
+          const driftX = Math.sin(lt * 2.1 + idx) * 28;
+          const driftY = Math.cos(lt * 1.8 + idx) * 24;
+          ctx.save();
+          ctx.translate(c.x + driftX, c.y + driftY);
+          ctx.rotate(c.rot + Math.sin(lt + idx) * 0.02);
+          ctx.scale(s, s);
+          roundRect(-390, -90, 780, 180, 44, '#FFFFFF', 'rgba(255, 107, 94, 0.22)', 45, 16);
+          ctx.strokeStyle = 'rgba(255, 107, 94, 0.45)';
+          ctx.lineWidth = 5;
+          ctx.stroke();
+
+          ctx.fillStyle = CORAL;
+          ctx.beginPath();
+          ctx.arc(-300, 0, 22, 0, Math.PI * 2);
+                    ctx.fill();
+          ctx.fillStyle = INK;
+          ctx.font = '700 48px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.text, -250, 2);
+          ctx.restore();
+        });
+        ctx.restore();
+        drawCaption(new Array('Nobody', 'gets', 'far', 'alone.'), 3, lt % 2.6);
+        if (lt > 7.6) drawTransitionFlash((lt - 7.6) / 0.2);
+      } else if (t >= 7.8 && t < 15.6) {
+        const lt = t - 7.8;
+        drawPerspectiveGrid(lt, 0.6);
+        const tProg = spring(lt, 0.7);
+        ctx.save();
+        ctx.translate(W / 2, 460);
+        ctx.scale(tProg, tProg);
+        ctx.font = '400 220px Anton, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = INK;
+        ctx.fillText('ACCOUNTABILITY', 0, 0);
+        ctx.restore();
+        const blockS = spring(lt - 0.2, 0.85);
+        const hoverY = Math.sin(lt * 2.4) * 20;
+        ctx.save();
+        ctx.translate(W / 2, 1140 + hoverY);
+        ctx.scale(blockS, blockS);
+        drawGlass3DBlock(0, 0, 500, '#4DA6FF', BLUE, Math.sin(lt * 1.2) * 0.04, '✓');
+        ctx.restore();
+        const cardS = spring(lt - 0.35, 0.8);
+        ctx.save();
+        ctx.translate(600, 2120 + (1 - cardS) * 600);
+        roundRect(-440, -480, 880, 960, 72, '#FFFFFF', 'rgba(10, 132, 255, 0.25)', 85, 28);
+        ctx.strokeStyle = BLUE;
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.fillStyle = BLUE;
+        ctx.font = '800 54px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('YOUR PATH', 0, -340);
+        new Array('Clear Daily Target', 'Visible Check-Ins', 'Zero Drift').forEach((item, i) => {
+          const yRow = -140 + i * 210;
+          roundRect(-360, yRow - 70, 720, 140, 36, '#F2F3F7', null);
+          ctx.fillStyle = MINT;
+          ctx.beginPath();
+          ctx.arc(-280, yRow, 28, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = INK;
+          ctx.font = '700 44px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(item, -225, yRow + 14);
+        });
+        ctx.restore();
+        new Array('Focus Locked', 'Daily Proof', 'Peer Review', 'Real Momentum').forEach((label, idx) => {
+          const snapT = spring(lt - (0.7 + idx * 0.22), 0.6);
+          const targetY = 1750 + idx * 245;
+          const startX = 1850 + (1 - snapT) * 450;
+          ctx.save();
+          ctx.translate(startX - 280, targetY);
+          ctx.scale(0.85 + 0.15 * snapT, 0.85 + 0.15 * snapT);
+          roundRect(-410, -90, 820, 180, 44, '#FFFFFF', 'rgba(15, 23, 42, 0.08)', 40, 14);
+          ctx.fillStyle = BLUE;
+          ctx.font = '800 44px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`0${idx + 1}`, -350, 14);
+          ctx.fillStyle = INK;
+          ctx.fillText(label, -250, 14);
+          ctx.restore();
+        });
+        drawCaption(new Array('Structure', 'turns', 'chaos', 'into', 'momentum.'), 0, lt % 2.6);
+        if (lt > 7.6) drawTransitionFlash((lt - 7.6) / 0.2);
+      } else if (t >= 15.6 && t < 23.4) {
+        const lt = t - 15.6;
+        drawPerspectiveGrid(lt, 0.4);
+        const steps = new Array('Show Up', 'Own It', 'Report Back', 'Stay Consistent', 'Trusted', 'Unstoppable');
+        ctx.save();
+        ctx.translate(W / 2, 1180);
+        ctx.strokeStyle = 'rgba(10, 132, 255, 0.25)';
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 760, 210, -0.08, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        const chipS = spring(lt - 0.15, 0.75);
+        ctx.save();
+        ctx.translate(W / 2, 1150 + Math.sin(lt * 2.2) * 18);
+        ctx.scale(chipS, chipS);
+        roundRect(-460, -210, 920, 420, 76, '#FFFFFF', 'rgba(10, 132, 255, 0.2)', 75, 26);
+        drawGlass3DBlock(-260, 0, 220, '#4DA6FF', BLUE, 0, '✓');
+        ctx.fillStyle = INK;
+        ctx.font = '800 66px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Active Streak', -100, -25);
+        ctx.fillStyle = MINT;
+        ctx.font = '700 52px Inter, sans-serif';
+        ctx.fillText('Verified Daily', -100, 58);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(W / 2, 1180);
+        ctx.strokeStyle = BLUE;
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 760, 210, -0.08, 0, Math.PI);
+        ctx.stroke();
+        for (let i = 0; i < 4; i++) {
+          const ang = lt * 1.4 + (i * Math.PI) / 2;
+          const ox = Math.cos(ang) * 760;
+          const oy = Math.sin(ang) * 210;
+          const scaleObj = 0.75 + 0.35 * ((Math.sin(ang) + 1) / 2);
+          ctx.save();
+          ctx.translate(ox, oy);
+          ctx.scale(scaleObj, scaleObj);
+          ctx.fillStyle = i % 2 === 0 ? BLUE : MINT;
+          ctx.beginPath();
+          ctx.arc(0, 0, 38, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+        const cardS = spring(lt - 0.3, 0.75);
+        ctx.save();
+        ctx.translate(W / 2, 2320);
+        ctx.scale(cardS, cardS);
+        roundRect(-920, -680, 1840, 1360, 80, '#FFFFFF');
+        steps.forEach((label, idx) => {
+          const segStart = 0.6 + idx * 0.85;
+          const active = lt >= segStart;
+          const pop = active ? spring(lt - segStart, 0.45) : 0;
+          const rowY = -490 + idx * 196;
+          roundRect(-800, rowY - 72, 1600, 144, 38, active ? 'rgba(10, 132, 255, 0.1)' : '#F2F3F7', null);
+          if (active) {
+            ctx.save();
+            ctx.translate(-710, rowY);
+            ctx.scale(pop, pop);
+            ctx.fillStyle = idx >= 4 ? MINT : BLUE;
+            ctx.beginPath();
+            ctx.arc(0, 0, 34, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 36px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✓', 0, 2);
+            ctx.restore();
+          }
+          ctx.fillStyle = active ? INK : MUTED;
+          ctx.font = '700 54px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, -630, rowY + 2);
+        });
+        ctx.restore();
+        drawCaption(new Array('Every', 'check-in', 'builds', 'unstoppable', 'proof.'), 1, lt % 2.6);
+        if (lt > 7.6) drawTransitionFlash((lt - 7.6) / 0.2);
+      } else if (t >= 23.4 && t < 31.2) {
+        const lt = t - 23.4;
+        drawPerspectiveGrid(lt, 0.55);
+        const wordS = spring(lt - 0.1, 0.75);
+        ctx.save();
+        ctx.translate(W / 2, 470);
+        ctx.scale(wordS, wordS);
+        ctx.font = '400 285px Anton, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = INK;
+        ctx.fillText('CONSISTENT', 0, 0);
+        ctx.restore();
+        const sweep = easeInOutCubic(clamp((lt - 0.3) / 2.6));
+        const pct = Math.round(sweep * 100);
+        const cardS = spring(lt, 0.75);
+        ctx.save();
+        ctx.translate(W / 2, 1320);
+        ctx.scale(cardS, cardS);
+        roundRect(-820, -540, 1640, 1080, 84, '#FFFFFF');
+        ctx.lineWidth = 52;
+        ctx.strokeStyle = '#E5E7EB';
+        ctx.beginPath();
+        ctx.arc(-340, 0, 280, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = pct === 100 ? MINT : BLUE;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-340, 0, 280, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sweep);
+        ctx.stroke();
+        ctx.fillStyle = INK;
+        ctx.font = '800 124px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${pct}%`, -340, 6);
+        drawGlass3DBlock(340, 130, 260, '#4DA6FF', BLUE, 0, '30');
+        if (lt > 1.8) {
+          const dropS = spring(lt - 1.8, 0.65);
+          const dropY = lerp(-360, -140, dropS);
+          drawGlass3DBlock(340, dropY, 260, '#5CE67E', MINT, (1 - dropS) * 0.6, '★');
+        }
+        ctx.restore();
+        if (lt > 3.1) {
+          const flip = spring(lt - 3.1, 0.75);
+          ctx.save();
+          ctx.translate(W / 2, 2480);
+          ctx.scale(Math.max(0.05, flip), 1);
+          roundRect(-840, -280, 1680, 560, 76, '#FFFFFF', 'rgba(48, 209, 88, 0.25)', 80, 24);
+          ctx.strokeStyle = MINT;
+          ctx.lineWidth = 8;
+          ctx.stroke();
+          ctx.fillStyle = MINT;
+          ctx.font = '800 48px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('VERIFIED CREDIBILITY SEAL', 0, -110);
+          ctx.fillStyle = INK;
+          ctx.font = '800 88px Inter, sans-serif';
+          ctx.fillText('TRUSTED — JOB-READY', 0, 30);
+          for (let c = 0; c < 18; c++) {
+            const cAge = lt - 3.2;
+            if (cAge > 0 && cAge < 2.2) {
+              const ang = (c / 18) * Math.PI * 2;
+              const dist = easeOutExpo(cAge / 1.4) * 520;
+              ctx.fillStyle = c % 2 === 0 ? MINT : BLUE;
+              ctx.beginPath();
+              ctx.arc(Math.cos(ang) * dist, Math.sin(ang) * dist * 0.5, 14 * (1 - cAge / 2.2), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+        drawCaption(new Array('Consistency', 'makes', 'you', 'undeniable.'), 3, lt % 2.6);
+        if (lt > 7.6) drawTransitionFlash((lt - 7.6) / 0.2);
+      } else if (t >= 31.2 && t < 39.0) {
+        const lt = t - 31.2;
+        const punchScale = 1 + easeOutExpo(clamp(lt / 0.6)) * 0.08 + lt * 0.008;
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(punchScale, punchScale);
+        ctx.translate(-W / 2, -H / 2);
+        const rimGrad = ctx.createRadialGradient(W * 0.3, H * 0.45, 100, W * 0.3, H * 0.45, 1200);
+        rimGrad.addColorStop(0, 'rgba(10, 132, 255, 0.16)');
+        rimGrad.addColorStop(1, 'rgba(242, 243, 247, 0)');
+        ctx.fillStyle = rimGrad;
+        ctx.fillRect(0, 0, W, H);
+        const strokeProg = clamp(lt / 0.9);
+        const fillProg = clamp((lt - 0.85) / 0.5);
+        ctx.save();
+        ctx.font = '400 390px Anton, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = BLUE;
+        ctx.setLineDash(new Array(2400));
+        ctx.lineDashOffset = 2400 * (1 - strokeProg);
+        ctx.strokeText('NOBODY', W / 2, 1320);
+        if (fillProg > 0) {
+          ctx.globalAlpha = fillProg;
+          ctx.fillStyle = INK;
+          ctx.fillText('NOBODY', W / 2, 1320);
+        }
+        ctx.restore();
+        const wipeProg = easeOutExpo(clamp((lt - 1.2) / 1.1));
+        if (wipeProg > 0) {
+          ctx.save();
+          const wipeW = W * wipeProg;
+          ctx.beginPath();
+          ctx.rect(0, 1520, wipeW, 520);
+          ctx.clip();
+          ctx.font = '400 280px Anton, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = BLUE;
+          ctx.fillText('GETS FAR ALONE', W / 2, 1860);
+          ctx.restore();
+          if (wipeProg < 0.99) {
+            ctx.save();
+            ctx.fillStyle = BLUE;
+            ctx.shadowColor = BLUE;
+            ctx.shadowBlur = 40;
+            ctx.fillRect(wipeW - 8, 1580, 16, 360);
+            ctx.restore();
+          }
+        }
+        const subS = spring(lt - 2.1, 0.75);
+        if (subS > 0) {
+          ctx.save();
+          ctx.translate(W / 2, 2450);
+          ctx.scale(subS, subS);
+          roundRect(-800, -190, 1600, 380, 64, '#FFFFFF');
+          ctx.fillStyle = INK;
+          ctx.font = '700 62px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Surround yourself with people', 0, -35);
+          ctx.fillStyle = BLUE;
+          ctx.fillText('who hold you to your standard.', 0, 55);
+          ctx.restore();
+        }
+        ctx.restore();
+        drawCaption(new Array('Nobody', 'gets', 'far', 'alone.'), 1, lt % 2.6);
+        if (lt > 7.6) drawTransitionFlash((lt - 7.6) / 0.2);
+      } else {
+        const lt = t - 39.0;
+        drawPerspectiveGrid(lt, 0.65);
+        const launch = easeOutExpo(clamp((lt - 0.3) / 1.4));
+        const arrowY = lerp(2200, 820, launch) + Math.sin(lt * 3) * 16;
+        new Array(1150, 950, 750).forEach((ry, idx) => {
+          const ringScale = 0.7 + 0.3 * clamp((lt - idx * 0.15) / 0.8);
+          ctx.save();
+          ctx.translate(W / 2, ry);
+          ctx.scale(ringScale, ringScale);
+          ctx.strokeStyle = idx === 2 ? MINT : BLUE;
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 540 - idx * 70, 110, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+        drawGlass3DBlock(W / 2, arrowY, 320, '#4DA6FF', BLUE, 0, '↑');
+        const brandS = spring(lt - 0.2, 0.75);
+        ctx.save();
+        ctx.translate(W / 2, 1620);
+        ctx.scale(brandS, brandS);
+        roundRect(-720, -240, 1440, 480, 76, '#FFFFFF');
+        ctx.fillStyle = BLUE;
+        ctx.font = '800 112px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GrowBiz', 0, -25);
+        ctx.fillStyle = MUTED;
+        ctx.font = '600 50px Inter, sans-serif';
+        ctx.fillText('Accountability • Skills • Real Growth', 0, 75);
+        ctx.restore();
+        if (lt > 0.8) {
+          const slamT = clamp((lt - 0.8) / 0.28);
+          const slamScale = lerp(1.7, 1.0, easeOutExpo(slamT));
+          ctx.save();
+          ctx.translate(W / 2, 2240);
+          ctx.scale(slamScale, slamScale);
+          ctx.font = '400 290px Anton, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = INK;
+          ctx.fillText('PART 2', 0, 0);
+          ctx.restore();
+        }
+        const btnS = spring(lt - 1.3, 0.7);
+        const clicked = lt >= 2.6;
+        const clickDip = (lt >= 2.52 && lt <= 2.68) ? 0.92 : 1.0;
+        ctx.save();
+        ctx.translate(W / 2, 2720);
+        ctx.scale(btnS * clickDip, btnS * clickDip);
+        roundRect(-420, -105, 840, 210, 105, clicked ? MINT : BLUE, 'rgba(10, 132, 255, 0.3)', 60, 20);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 68px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(clicked ? 'Following ✓' : 'Follow', 0, 4);
+        const curProg = easeInOutCubic(clamp((lt - 1.7) / 0.8));
+        if (lt > 1.7 && lt < 4.5) {
+          const cx = lerp(480, 140, curProg);
+          const cy = lerp(260, 40, curProg);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx, cy + 75);
+          ctx.lineTo(cx + 22, cy + 56);
+          ctx.lineTo(cx + 52, cy + 62);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+        drawCaption(new Array('Follow', 'for', 'the', 'full', 'system.'), 0, lt % 2.6);
+      }
+    };
+
+    window.renderOfflineWAV = async function (durationSec) {
+      const sampleRate = 48000;
+      const offline = new OfflineAudioContext(2, Math.ceil(sampleRate * durationSec), sampleRate);
+      const padOsc = offline.createOscillator();
+      const padGain = offline.createGain();
+      padOsc.type = 'sine';
+      padOsc.frequency.setValueAtTime(174.61, 0);
+      padGain.gain.setValueAtTime(0.001, 0);
+      padGain.gain.linearRampToValueAtTime(0.035, 1.5);
+      padGain.gain.setValueAtTime(0.035, durationSec - 2.0);
+      padGain.gain.linearRampToValueAtTime(0.0001, durationSec);
+      padOsc.connect(padGain);
+      padGain.connect(offline.destination);
+      padOsc.start(0);
+      padOsc.stop(durationSec);
+
+      function addTone(time, f1, f2, dur, vol, type = 'sine', panVal = 0) {
+        const osc = offline.createOscillator();
+        const gain = offline.createGain();
+        const panner = offline.createStereoPanner();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, time);
+        if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), time + dur);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(vol, time + Math.min(0.015, dur * 0.2));
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        panner.pan.value = panVal;
+        osc.connect(gain);
+        gain.connect(panner);
+        panner.connect(offline.destination);
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+      }
+
+      function addSwish(time, dur, vol, panVal = 0) {
+        const len = Math.floor(sampleRate * dur);
+        const buf = offline.createBuffer(1, len, sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        const src = offline.createBufferSource();
+        src.buffer = buf;
+        const filter = offline.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(280, time);
+        filter.frequency.exponentialRampToValueAtTime(1350, time + dur * 0.5);
+        filter.frequency.exponentialRampToValueAtTime(320, time + dur);
+        filter.Q.value = 1.6;
+        const gain = offline.createGain();
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(vol, time + dur * 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        const panner = offline.createStereoPanner();
+        panner.pan.value = panVal;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(panner);
+        panner.connect(offline.destination);
+        src.start(time);
+        src.stop(time + dur);
+      }
+
+      new Array(0.35, 0.6, 0.85, 1.1, 1.45).forEach((tCue, i) => {
+        addTone(tCue, 420 + i * 45, 760 + i * 40, 0.09, 0.14, 'sine', i % 2 === 0 ? -0.35 : 0.35);
+      });
+      addSwish(8.15, 0.32, 0.18, -0.2);
+      addTone(8.65, 950, 950, 0.04, 0.14);
+      new Array(8.5, 8.72, 8.94, 9.16).forEach((tCue, i) => {
+        addTone(tCue, 880 + i * 70, 880 + i * 70, 0.045, 0.15, 'triangle', 0.25);
+      });
+      new Array(16.2, 17.05, 17.9, 18.75, 19.6, 20.45).forEach((tCue, i) => {
+        addTone(tCue, 780 + i * 65, 920 + i * 65, 0.055, 0.17, 'sine', 0);
+      });
+      addSwish(23.7, 2.3, 0.15, -0.15);
+      addTone(25.2, 190, 95, 0.18, 0.24, 'sine', 0.2);
+      new Array(523.25, 659.25, 783.99, 1046.5).forEach((freq, idx) => {
+        addTone(26.5 + idx * 0.06, freq, freq, 0.5, 0.15, 'triangle', 0);
+      });
+      addSwish(31.2, 0.45, 0.16, 0);
+      addSwish(32.4, 0.65, 0.14, 0.15);
+      addTone(39.8, 145, 48, 0.42, 0.48, 'sine', 0);
+      addTone(41.6, 1150, 820, 0.035, 0.22, 'triangle', 0);
+      addTone(41.66, 1320, 1560, 0.06, 0.18, 'sine', 0);
+      new Array(587.33, 739.99, 880.0, 1174.66).forEach((freq, idx) => {
+        addTone(42.2 + idx * 0.07, freq, freq, 0.75, 0.14, 'triangle', 0);
+      });
+
+      const rendered = await offline.startRendering();
+      const numCh = rendered.numberOfChannels;
+      const len = rendered.length * numCh * 2 + 44;
+      const wavBuf = new ArrayBuffer(len);
+      const view = new DataView(wavBuf);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, len - 8, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numCh, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numCh * 2, true);
+      view.setUint16(32, numCh * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, rendered.length * numCh * 2, true);
+
+      let offset = 44;
+      const ch0 = rendered.getChannelData(0);
+      const ch1 = rendered.getChannelData(1);
+      for (let i = 0; i < rendered.length; i++) {
+        const s0 = Math.max(-0.89, Math.min(0.89, ch0[i]));
+        const s1 = Math.max(-0.89, Math.min(0.89, ch1[i]));
+        view.setInt16(offset, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true);
+        view.setInt16(offset + 2, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true);
+        offset += 4;
+      }
+
+      let binary = '';
+      const bytes = new Uint8Array(wavBuf);
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    };
+
+    window.renderAtTime(1.8);
+  </script>
+</body>
+</html>
