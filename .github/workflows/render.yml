@@ -1,0 +1,44 @@
+name: Render GrowBiz 4K iOS Reel
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  render-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm install
+          npx playwright install chromium
+
+      - name: Install FFmpeg & Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb
+
+      - name: Render 47s 4K Reel + Effects WAV
+        run: xvfb-run --auto-servernum --server-args="-screen 0 2160x3840x24" node render.js
+
+      - name: Upload 4K MP4, 1080p MP4 & Effects WAV
+        uses: actions/upload-artifact@v4
+        with:
+          name: growbiz-accountability-reel-pack
+          path: |
+            output-4k.mp4
+            output-1080p.mp4
+            effects-only.wav
+          retention-days: 7
