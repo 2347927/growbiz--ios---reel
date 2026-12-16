@@ -190,6 +190,8 @@ window.renderAudioWAV=async function(){
  return new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(new Blob([v],{type:'audio/wav'}))});
 };
 
+window.renderOfflineWAV=window.renderAudioWAV;
+
 /* ---------- fit + preview ---------- */
 function fit(){
  const s=Math.min(innerWidth/1080,innerHeight/1920);
