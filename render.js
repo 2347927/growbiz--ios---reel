@@ -22,12 +22,12 @@ const fs = require('fs');
 
   const context = await browser.newContext({
     viewport: { width: WIDTH, height: HEIGHT },
-    deviceScaleFactor: 2 // True 2160x3840 (4K) crispness for fonts, SVGs, and cards
+    deviceScaleFactor: 2
   });
 
   const page = await context.newPage();
 
-  // Hook into Web Audio API BEFORE page loads so we capture all AI-generated SFX
+  // Safe Web Audio API interceptor (won't break AudioParams or multiple connects)
   await page.addInitScript(() => {
     window.__capturedAudioChunks = [];
     window.__audioContexts = [];
@@ -36,24 +36,24 @@ const fs = require('fs');
     if (OrigAudioContext) {
       window.AudioContext = window.webkitAudioContext = function (...args) {
         const ctx = new OrigAudioContext(...args);
-        const dest = ctx.createMediaStreamDestination();
-        const origConnect = AudioNode.prototype.connect;
+        try {
+          const dest = ctx.createMediaStreamDestination();
+          const origConnect = AudioNode.prototype.connect;
 
-        // Tee every sound routed to speakers into our MediaStream recorder
-        AudioNode.prototype.connect = function (target, ...rest) {
-          if (target === ctx.destination) {
-            origConnect.call(this, dest, ...rest);
-          }
-          return origConnect.call(this, target, ...rest);
-        };
+          AudioNode.prototype.connect = function (target, ...rest) {
+            if (target === ctx.destination) {
+              try { origConnect.call(this, dest); } catch (_) {}
+            }
+            return origConnect.call(this, target, ...rest);
+          };
 
-        const recorder = new MediaRecorder(dest.stream);
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) window.__capturedAudioChunks.push(e.data);
-        };
-        recorder.start(100);
-
-        window.__audioContexts.push({ ctx, recorder });
+          const recorder = new MediaRecorder(dest.stream);
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) window.__capturedAudioChunks.push(e.data);
+          };
+          recorder.start(100);
+          window.__audioContexts.push({ ctx, recorder });
+        } catch (_) {}
         return ctx;
       };
     }
@@ -62,37 +62,31 @@ const fs = require('fs');
   const fileUrl = 'file://' + path.resolve(__dirname, 'index.html');
   await page.goto(fileUrl, { waitUntil: 'networkidle' });
 
-  // Wait for custom web fonts & images so typography renders sharp from frame 1
   await page.evaluate(async () => {
     await document.fonts.ready;
-    // Simulate a user click to unlock AudioContext if the AI waited for interaction
-    document.body.click();
-    window.dispatchEvent(new Event('pointerdown'));
-    window.dispatchEvent(new Event('click'));
+    try { document.body.click(); } catch (_) {}
+    // Resume any suspended AudioContext without calling play() twice
+    for (const item of window.__audioContexts || []) {
+      if (item.ctx.state === 'suspended') {
+        try { await item.ctx.resume(); } catch (_) {}
+      }
+    }
   });
 
-  // 1. RECORD REAL-TIME WEB AUDIO SFX (Exact timing as designed by the AI)
+  // 1. RECORD REAL-TIME WEB AUDIO SFX
   console.log(`Recording ${DURATION}s of Web Audio SFX...`);
-  await page.evaluate(() => {
-    // Restart animation from t=0 if AI supports a reset/start hook
-    if (typeof window.start === 'function') window.start();
-    if (typeof window.play === 'function') window.play();
-    if (window.gsap && window.gsap.globalTimeline) window.gsap.globalTimeline.restart();
-  });
-
   await page.waitForTimeout(DURATION * 1000 + 300);
 
   const audioBase64 = await page.evaluate(async () => {
-    const blobs = [];
-    for (const item of window.__audioContexts) {
-      if (item.recorder.state !== 'inactive') {
+    for (const item of window.__audioContexts || []) {
+      if (item.recorder && item.recorder.state !== 'inactive') {
         await new Promise((r) => {
           item.recorder.onstop = r;
           item.recorder.stop();
         });
       }
     }
-    if (window.__capturedAudioChunks.length === 0) return null;
+    if (!window.__capturedAudioChunks || window.__capturedAudioChunks.length === 0) return null;
     const fullBlob = new Blob(window.__capturedAudioChunks, { type: 'audio/webm' });
     const buffer = await fullBlob.arrayBuffer();
     const bytes = new Uint8Array(buffer);
@@ -132,7 +126,7 @@ const fs = require('fs');
     '-c:v', 'libx264',
     '-pix_fmt', 'yuv420p',
     '-preset', 'slow',
-    '-crf', '16', // Ultra-high visual & typography bitrate
+    '-crf', '16',
     '-c:a', 'aac',
     '-b:a', '192k',
     '-shortest',
@@ -145,19 +139,20 @@ const fs = require('fs');
     const t = frame / FPS;
 
     await page.evaluate((time) => {
-      if (typeof window.renderAtTime === 'function') {
-        window.renderAtTime(time);
-      } else if (typeof window.seek === 'function') {
-        window.seek(time);
-      } else if (typeof window.setTime === 'function') {
-        window.setTime(time);
-      } else if (window.gsap && window.gsap.globalTimeline) {
-        window.gsap.globalTimeline.time(time, false);
-      }
-
-      document.getAnimations().forEach((anim) => {
-        anim.currentTime = time * 1000;
-      });
+      try {
+        if (typeof window.renderAtTime === 'function') {
+          window.renderAtTime(time);
+        } else if (typeof window.seek === 'function') {
+          window.seek(time);
+        } else if (typeof window.setTime === 'function') {
+          window.setTime(time);
+        } else if (window.gsap && window.gsap.globalTimeline) {
+          window.gsap.globalTimeline.time(time, false);
+        }
+        document.getAnimations().forEach((anim) => {
+          anim.currentTime = time * 1000;
+        });
+      } catch (_) {}
     }, t);
 
     const pngBuffer = await page.screenshot({ type: 'png', animations: 'allow' });
