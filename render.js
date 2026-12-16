@@ -27,7 +27,6 @@ const fs = require('fs');
 
   const page = await context.newPage();
 
-  // Safe Web Audio API interceptor (won't break AudioParams or multiple connects)
   await page.addInitScript(() => {
     window.__capturedAudioChunks = [];
     window.__audioContexts = [];
@@ -65,7 +64,6 @@ const fs = require('fs');
   await page.evaluate(async () => {
     await document.fonts.ready;
     try { document.body.click(); } catch (_) {}
-    // Resume any suspended AudioContext without calling play() twice
     for (const item of window.__audioContexts || []) {
       if (item.ctx.state === 'suspended') {
         try { await item.ctx.resume(); } catch (_) {}
@@ -97,16 +95,16 @@ const fs = require('fs');
 
   if (audioBase64) {
     fs.writeFileSync('raw_audio.webm', Buffer.from(audioBase64, 'base64'));
-    const convWav = spawn('ffmpeg', ['-y', '-i', 'raw_audio.webm', '-ar', '44100', '-ac', '2', 'effects.wav']);
+    const convWav = spawn('ffmpeg', ['-y', '-i', 'raw_audio.webm', '-ar', '44100', '-ac', '2', 'effects-only.wav']);
     await new Promise((r) => convWav.on('close', r));
     fs.unlinkSync('raw_audio.webm');
-    console.log('Captured real Web Audio SFX -> effects.wav');
+    console.log('Captured real Web Audio SFX -> effects-only.wav');
   } else {
     const silentWav = spawn('ffmpeg', [
-      '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(DURATION), 'effects.wav'
+      '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(DURATION), 'effects-only.wav'
     ]);
     await new Promise((r) => silentWav.on('close', r));
-    console.log('No Web Audio detected -> generated clean silent effects.wav');
+    console.log('No Web Audio detected -> generated clean silent effects-only.wav');
   }
 
   // 2. RENDER FRAME-PERFECT 4K VISUALS & TRANSITIONS
@@ -122,7 +120,7 @@ const fs = require('fs');
     '-vcodec', 'png',
     '-r', String(FPS),
     '-i', '-',
-    '-i', 'effects.wav',
+    '-i', 'effects-only.wav',
     '-c:v', 'libx264',
     '-pix_fmt', 'yuv420p',
     '-preset', 'slow',
@@ -130,7 +128,7 @@ const fs = require('fs');
     '-c:a', 'aac',
     '-b:a', '192k',
     '-shortest',
-    'reel_4k.mp4'
+    'output-4k.mp4'
   ]);
 
   ffmpeg4k.stderr.on('data', () => {});
@@ -165,16 +163,16 @@ const fs = require('fs');
   // 3. EXPORT CRISP 1080P VERSION WITH AUDIO
   const ffmpeg1080 = spawn('ffmpeg', [
     '-y',
-    '-i', 'reel_4k.mp4',
+    '-i', 'output-4k.mp4',
     '-vf', 'scale=1080:1920:flags=lanczos',
     '-c:v', 'libx264',
     '-pix_fmt', 'yuv420p',
     '-crf', '18',
     '-c:a', 'copy',
-    'reel_1080p.mp4'
+    'output-1080p.mp4'
   ]);
   await new Promise((res, rej) => ffmpeg1080.on('close', (c) => (c === 0 ? res() : rej(new Error(`1080p render failed: ${c}`)))));
 
   await browser.close();
-  console.log('Success: reel_4k.mp4, reel_1080p.mp4, and effects.wav ready.');
+  console.log('Success: output-4k.mp4, output-1080p.mp4, and effects-only.wav ready.');
 })();
