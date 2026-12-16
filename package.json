@@ -1,0 +1,11 @@
+{
+  "name": "growbiz-ios-reel-4k",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
