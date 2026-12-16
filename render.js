@@ -4,9 +4,7 @@ const path = require('path');
 const fs = require('fs');
 
 (async () => {
-  const DURATION = Number(process.env.DURATION || 47);
   const FPS = Number(process.env.FPS || 30);
-  const TOTAL_FRAMES = Math.ceil(DURATION * FPS);
   const WIDTH = 1080;
   const HEIGHT = 1920;
 
@@ -27,93 +25,176 @@ const fs = require('fs');
 
   const page = await context.newPage();
 
+  // Hijack AudioContext -> OfflineAudioContext so headless Linux renders 100% pure digital WAV audio without a sound card
   await page.addInitScript(() => {
-    window.__capturedAudioChunks = [];
-    window.__audioContexts = [];
+    window.__offlineContexts = [];
+    window.__virtualAudioTime = 0;
 
-    const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
-    if (OrigAudioContext) {
-      window.AudioContext = window.webkitAudioContext = function (...args) {
-        const ctx = new OrigAudioContext(...args);
-        try {
-          const dest = ctx.createMediaStreamDestination();
-          const origConnect = AudioNode.prototype.connect;
+    const RealOfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const RealAudioCtx = window.AudioContext || window.webkitAudioContext;
 
-          AudioNode.prototype.connect = function (target, ...rest) {
-            if (target === ctx.destination) {
-              try { origConnect.call(this, dest); } catch (_) {}
-            }
-            return origConnect.call(this, target, ...rest);
-          };
+    if (RealOfflineCtx && RealAudioCtx) {
+      const ProxyAudioContext = function (options) {
+        const sampleRate = (options && options.sampleRate) || 44100;
+        // Allocate up to 90s stereo offline buffer (instant in memory, trimmed to exact duration later)
+        const offline = new RealOfflineCtx(2, sampleRate * 90, sampleRate);
 
-          const recorder = new MediaRecorder(dest.stream);
-          recorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) window.__capturedAudioChunks.push(e.data);
-          };
-          recorder.start(100);
-          window.__audioContexts.push({ ctx, recorder });
-        } catch (_) {}
-        return ctx;
+        // Allow AI scripts that schedule sounds relative to ctx.currentTime to use our stepped timeline clock
+        Object.defineProperty(offline, 'currentTime', {
+          get: () => window.__virtualAudioTime
+        });
+        offline.state = 'running';
+        offline.resume = () => Promise.resolve();
+        offline.suspend = () => Promise.resolve();
+        offline.close = () => Promise.resolve();
+
+        window.__offlineContexts.push(offline);
+        return offline;
       };
+
+      ProxyAudioContext.prototype = RealOfflineCtx.prototype;
+      window.AudioContext = ProxyAudioContext;
+      window.webkitAudioContext = ProxyAudioContext;
     }
   });
 
   const fileUrl = 'file://' + path.resolve(__dirname, 'index.html');
   await page.goto(fileUrl, { waitUntil: 'networkidle' });
 
-  await page.evaluate(async () => {
+  const detectedDuration = await page.evaluate(async () => {
     await document.fonts.ready;
-    try { document.body.click(); } catch (_) {}
-    for (const item of window.__audioContexts || []) {
-      if (item.ctx.state === 'suspended') {
-        try { await item.ctx.resume(); } catch (_) {}
-      }
-    }
+
+    // Trigger common unlock/start events so AI initializes its AudioContext
+    ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+      try {
+        document.dispatchEvent(new Event(evt, { bubbles: true }));
+        document.body.dispatchEvent(new Event(evt, { bubbles: true }));
+      } catch (_) {}
+    });
+
+    if (typeof window.initAudio === 'function') try { window.initAudio(); } catch (_) {}
+    if (typeof window.unlockAudio === 'function') try { window.unlockAudio(); } catch (_) {}
+
+    return (
+      window.TOTAL_DURATION ||
+      window.DURATION ||
+      window.duration ||
+      (window.gsap && window.gsap.globalTimeline && window.gsap.globalTimeline.duration()) ||
+      0
+    );
   });
 
-  // 1. RECORD REAL-TIME WEB AUDIO SFX
-  console.log(`Recording ${DURATION}s of Web Audio SFX...`);
-  await page.waitForTimeout(DURATION * 1000 + 300);
+  const DURATION = Number(process.env.DURATION || (detectedDuration > 5 && detectedDuration <= 180 ? detectedDuration : 47));
+  const TOTAL_FRAMES = Math.ceil(DURATION * FPS);
+  console.log(`Rendering ${DURATION}s (${TOTAL_FRAMES} frames) at ${FPS} FPS...`);
 
-  const audioBase64 = await page.evaluate(async () => {
-    for (const item of window.__audioContexts || []) {
-      if (item.recorder && item.recorder.state !== 'inactive') {
-        await new Promise((r) => {
-          item.recorder.onstop = r;
-          item.recorder.stop();
-        });
-      }
-    }
-    if (!window.__capturedAudioChunks || window.__capturedAudioChunks.length === 0) return null;
-    const fullBlob = new Blob(window.__capturedAudioChunks, { type: 'audio/webm' });
-    const buffer = await fullBlob.arrayBuffer();
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
-    return btoa(binary);
-  });
-
-  if (audioBase64) {
-    fs.writeFileSync('raw_audio.webm', Buffer.from(audioBase64, 'base64'));
-    const convWav = spawn('ffmpeg', ['-y', '-i', 'raw_audio.webm', '-ar', '44100', '-ac', '2', 'effects-only.wav']);
-    await new Promise((r) => convWav.on('close', r));
-    fs.unlinkSync('raw_audio.webm');
-    console.log('Captured real Web Audio SFX -> effects-only.wav');
-  } else {
-    const silentWav = spawn('ffmpeg', [
-      '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(DURATION), 'effects-only.wav'
-    ]);
-    await new Promise((r) => silentWav.on('close', r));
-    console.log('No Web Audio detected -> generated clean silent effects-only.wav');
-  }
-
-  // 2. RENDER FRAME-PERFECT 4K VISUALS & TRANSITIONS
-  console.log('Rendering 4K visual frames...');
+  // Pause CSS/GSAP auto-playback so we control every frame deterministically
   await page.evaluate(() => {
     document.getAnimations().forEach((a) => a.pause());
     if (window.gsap && window.gsap.globalTimeline) window.gsap.globalTimeline.pause();
   });
 
+  // Step through all frames once first so any time-triggered SFX inside renderAtTime(t) get scheduled onto the OfflineAudioContext
+  for (let frame = 0; frame < TOTAL_FRAMES; frame++) {
+    const t = frame / FPS;
+    await page.evaluate((time) => {
+      window.__virtualAudioTime = time;
+      try {
+        if (typeof window.renderAtTime === 'function') window.renderAtTime(time);
+        else if (typeof window.seek === 'function') window.seek(time);
+        else if (typeof window.setTime === 'function') window.setTime(time);
+        else if (typeof window.update === 'function') window.update(time);
+        else if (window.gsap && window.gsap.globalTimeline) window.gsap.globalTimeline.time(time, false);
+        document.getAnimations().forEach((anim) => { anim.currentTime = time * 1000; });
+      } catch (_) {}
+    }, t);
+  }
+
+  // Render the OfflineAudioContext(s) directly to a lossless 16-bit stereo WAV file
+  const wavBase64 = await page.evaluate(async (dur) => {
+    const contexts = window.__offlineContexts || [];
+    if (contexts.length === 0) return null;
+
+    const sampleRate = 44100;
+    const targetSamples = Math.ceil(dur * sampleRate);
+    const mixL = new Float32Array(targetSamples);
+    const mixR = new Float32Array(targetSamples);
+    let hasAudio = false;
+
+    for (const ctx of contexts) {
+      try {
+        const rendered = await ctx.startRendering();
+        const chL = rendered.getChannelData(0);
+        const chR = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : chL;
+        const len = Math.min(targetSamples, rendered.length);
+
+        for (let i = 0; i < len; i++) {
+          mixL[i] += chL[i];
+          mixR[i] += chR[i];
+          if (!hasAudio && (Math.abs(chL[i]) > 0.0001 || Math.abs(chR[i]) > 0.0001)) {
+            hasAudio = true;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!hasAudio) return null;
+
+    // Encode PCM to WAV
+    const dataLength = targetSamples * 4;
+    const buffer = new ArrayBuffer(44 + dataLength);
+    const view = new DataView(buffer);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataLength, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 2, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 4, true);
+    view.setUint16(32, 4, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataLength, true);
+
+    let offset = 44;
+    for (let i = 0; i < targetSamples; i++) {
+      const sL = Math.max(-1, Math.min(1, mixL[i]));
+      const sR = Math.max(-1, Math.min(1, mixR[i]));
+      view.setInt16(offset, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+      view.setInt16(offset + 2, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+      offset += 4;
+    }
+
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }, DURATION);
+
+  if (wavBase64) {
+    fs.writeFileSync('effects-only.wav', Buffer.from(wavBase64, 'base64'));
+    console.log('Rendered pure digital Web Audio SFX -> effects-only.wav');
+  } else {
+    const silentWav = spawn('ffmpeg', [
+      '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(DURATION), 'effects-only.wav'
+    ]);
+    await new Promise((r) => silentWav.on('close', r));
+    console.log('No Web Audio nodes scheduled -> generated silent effects-only.wav');
+  }
+
+  // Reload clean page for visual rendering so no duplicate DOM/animation state carries over
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.getAnimations().forEach((a) => a.pause());
+    if (window.gsap && window.gsap.globalTimeline) window.gsap.globalTimeline.pause();
+  });
+
+  // Render 4K MP4 with exact audio synced
   const ffmpeg4k = spawn('ffmpeg', [
     '-y',
     '-f', 'image2pipe',
@@ -123,7 +204,7 @@ const fs = require('fs');
     '-i', 'effects-only.wav',
     '-c:v', 'libx264',
     '-pix_fmt', 'yuv420p',
-    '-preset', 'slow',
+    '-preset', 'medium',
     '-crf', '16',
     '-c:a', 'aac',
     '-b:a', '192k',
@@ -135,21 +216,14 @@ const fs = require('fs');
 
   for (let frame = 0; frame < TOTAL_FRAMES; frame++) {
     const t = frame / FPS;
-
     await page.evaluate((time) => {
       try {
-        if (typeof window.renderAtTime === 'function') {
-          window.renderAtTime(time);
-        } else if (typeof window.seek === 'function') {
-          window.seek(time);
-        } else if (typeof window.setTime === 'function') {
-          window.setTime(time);
-        } else if (window.gsap && window.gsap.globalTimeline) {
-          window.gsap.globalTimeline.time(time, false);
-        }
-        document.getAnimations().forEach((anim) => {
-          anim.currentTime = time * 1000;
-        });
+        if (typeof window.renderAtTime === 'function') window.renderAtTime(time);
+        else if (typeof window.seek === 'function') window.seek(time);
+        else if (typeof window.setTime === 'function') window.setTime(time);
+        else if (typeof window.update === 'function') window.update(time);
+        else if (window.gsap && window.gsap.globalTimeline) window.gsap.globalTimeline.time(time, false);
+        document.getAnimations().forEach((anim) => { anim.currentTime = time * 1000; });
       } catch (_) {}
     }, t);
 
@@ -160,7 +234,7 @@ const fs = require('fs');
   ffmpeg4k.stdin.end();
   await new Promise((res, rej) => ffmpeg4k.on('close', (c) => (c === 0 ? res() : rej(new Error(`4K render failed: ${c}`)))));
 
-  // 3. EXPORT CRISP 1080P VERSION WITH AUDIO
+  // Downscale to crisp 1080p MP4
   const ffmpeg1080 = spawn('ffmpeg', [
     '-y',
     '-i', 'output-4k.mp4',
