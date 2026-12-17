@@ -54,6 +54,7 @@
     overflow: hidden;
   }
 
+  /* Flat ambient bottom indigo wash (zero blur filter) */
   #ambient-wash {
     position: absolute;
     left: 0;
@@ -65,6 +66,7 @@
     will-change: opacity;
   }
 
+  /* Top persistent brand pill */
   #brand-pill {
     position: absolute;
     top: 108px;
@@ -95,6 +97,7 @@
     color: var(--text-primary);
   }
 
+  /* Top subtle timeline hairline */
   #progress-track {
     position: absolute;
     top: 44px;
@@ -116,6 +119,7 @@
     will-change: transform;
   }
 
+  /* Shot containers: strict single-slot visibility */
   .shot {
     position: absolute;
     inset: 0;
@@ -124,6 +128,7 @@
     will-change: transform, opacity;
   }
 
+  /* Flat elevation halo layer (no CSS blur) */
   .flat-halo {
     position: absolute;
     border-radius: 56px;
@@ -191,7 +196,7 @@
     border-radius: 16px;
     background: rgba(255, 69, 58, 0.14);
     color: var(--coral);
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -474,11 +479,3 @@
     display: inline-flex;
     align-items: center;
     gap: 18px;
-    padding: 26px 44px;
-    border-radius: 999px;
-    background: var(--amber);
-    color: #0B0B0F;
-    font-size: 36px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    will-change: transform, opacity;
