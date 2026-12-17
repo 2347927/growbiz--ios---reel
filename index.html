@@ -147,9 +147,9 @@ function draw(t){
 }
 
 // ---------- Sound ----------
-let ac,master;
+let ac,master,off=0;
 function tone(f1,f2,dur,vol,type='sine',delay=0){
- const s=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+ const s=ac.currentTime+off+delay,o=ac.createOscillator(),g=ac.createGain();
  o.type=type;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+dur);
  g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol,s+.006);
  g.gain.exponentialRampToValueAtTime(.0001,s+dur);
@@ -163,6 +163,23 @@ const events=[
  ...[0,1,2,3,4,5].map(i=>[16.9+i*.85,'tap']),
  [22,'chime'],[29.3,'chime'],[32.15,'tap'],[33.3,'tap'],[40.1,'tap'],[43,'tap'],[43.15,'chime']];
 
+// ---------- WAV export: open index.html?wav ----------
+window.exportWav=async()=>{
+ const live=[ac,master], rate=48000, oc=new OfflineAudioContext(1,rate*DUR,rate);
+ ac=oc;master=oc.createGain();master.gain.value=1.6;master.connect(oc.destination);
+ events.forEach(([at,k])=>{off=at;sfx[k]()});
+ off=0;[ac,master]=live;
+ const d=(await oc.startRendering()).getChannelData(0), v=new DataView(new ArrayBuffer(44+d.length*2));
+ const str=(o,x)=>[...x].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ str(0,'RIFF');v.setUint32(4,36+d.length*2,true);str(8,'WAVEfmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+ str(36,'data');v.setUint32(40,d.length*2,true);
+ d.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'audio/wav'}));
+ a.download='sound.wav';a.click()};
+if(location.search.includes('wav'))exportWav();
+
 // ---------- Preview + capture ----------
 let manual=location.search.includes('render'), start=null, last=-1;
 window.renderAtTime=t=>{manual=true;draw(t)};
@@ -173,9 +190,16 @@ function loop(now){
  if(t<last)last=-1;
  if(ac)events.forEach(([at,k])=>{if(at>last&&at<=t&&t-at<.25)sfx[k]()});
  last=t;draw(t);requestAnimationFrame(loop)}
-addEventListener('pointerdown',()=>{
- if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;master.connect(ac.destination);start=null;last=-1}
- ac.resume()});
+const snd=document.createElement('button');
+snd.textContent='🔊 Tap for sound';
+snd.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;border:0;border-radius:40px;padding:18px 28px;background:#0A84FF;color:#fff;font:700 18px sans-serif';
+if(!manual)document.body.appendChild(snd);
+// click counts as a user gesture on touch screens
+addEventListener('click',async()=>{
+ if(manual)return;
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=1.6;master.connect(ac.destination)}
+ await ac.resume();
+ if(snd.isConnected){snd.remove();start=null;last=-1}});
 const fit=()=>$('#stage').style.transform=`scale(${Math.min(innerWidth/1080,innerHeight/1920)})`;
 addEventListener('resize',fit);fit();draw(0);
 if(!manual)requestAnimationFrame(loop);
