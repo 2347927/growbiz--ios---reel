@@ -1,217 +1,184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GrowBiz: Accountability Reel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GrowBiz: What Good Guidance Looks Like</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#000}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;color:#1D1D1F;-webkit-font-smoothing:antialiased}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#F5F5F7;transform-origin:0 0}
-.s{position:absolute;inset:0;visibility:hidden;opacity:0}
-.a{position:absolute;will-change:transform,opacity;white-space:nowrap}
-.c{left:80px;width:920px;text-align:center}
-.h{font-size:108px;line-height:130px;font-weight:700;letter-spacing:-3px}
-.eb{font-size:40px;font-weight:600;color:#6E6E73}
-.card{background:#fff;border-radius:44px;box-shadow:0 12px 40px rgba(0,0,0,.07)}
-#brand{left:390px;top:90px;width:300px;height:80px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:36px;font-weight:600}
-.dot{width:20px;height:20px;border-radius:50%;background:#007AFF}
-#cap{left:0;bottom:180px;width:1080px;display:flex;justify-content:center}
-#cap span{background:#fff;border-radius:60px;padding:30px 48px;font-size:44px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-#cap b,.blue{color:#007AFF}
-.note{left:100px;width:880px;height:170px;border:3px solid #ffd3d0;display:flex;align-items:center;gap:32px;padding:0 40px;font-size:44px;font-weight:600}
-.ico{flex:none;width:76px;height:76px;border-radius:22px;background:#FF3B30;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700}
-.sheet{left:50px;top:300px;width:980px;height:1250px;border-radius:64px}
-.row{left:100px;width:880px;height:180px;border-radius:36px;background:#F5F5F7;display:flex;align-items:center;gap:32px;padding:0 40px;font-size:46px;font-weight:600}
-.row .ico{background:#34C759;border-radius:50%}
-#track{left:80px;top:580px;width:920px;height:28px;border-radius:14px;background:#e3e3e8;overflow:hidden}
-#fill{inset:0;background:#007AFF;transform-origin:0 50%}
-.tile{width:440px;height:230px;font-size:52px;font-weight:700}
-.tile i,.tile em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;border-radius:44px}
-.tile i{color:#6E6E73;background:#e8e8ed}
-.tile em{color:#fff;background:#007AFF;opacity:0}
-.digit{position:absolute;top:0;width:150px;height:260px;overflow:hidden}
-.digit div{will-change:transform}
-.digit p{height:260px;line-height:260px;text-align:center;font-size:240px;font-weight:700;font-variant-numeric:tabular-nums}
-.pill{border-radius:80px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;color:#F5F5F7;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;background:#000;overflow:hidden}
+.shot{position:absolute;inset:0;visibility:hidden;opacity:0;will-change:opacity}
+[data-in],.anim{will-change:transform,opacity}
+.abs{position:absolute;left:80px;width:920px;text-align:center}
+.card{background:#1C1C1E;border-radius:44px;box-shadow:0 12px 36px rgba(0,0,0,.07)}
+h1{font-size:96px;line-height:1.08;letter-spacing:-.035em;font-weight:750}
+#brand{position:absolute;top:80px;left:390px;width:300px;height:76px;border-radius:38px;background:#1C1C1E;box-shadow:0 6px 20px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;gap:16px;font-size:32px;font-weight:700}
+#brand i{width:18px;height:18px;border-radius:9px;background:#0A84FF}
+#cap{position:absolute;bottom:180px;left:0;width:1080px;display:flex;justify-content:center}
+#capin{white-space:nowrap;background:#1C1C1E;border-radius:50px;padding:26px 44px;font-size:38px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+b{color:#0A84FF;font-weight:750}
+.eyebrow{color:#FF453A;font-size:32px;font-weight:700;letter-spacing:.14em}
+.note{position:absolute;left:100px;width:880px;height:160px;padding:30px 36px;border:3px solid rgba(255,69,58,.3);display:flex;align-items:center;justify-content:space-between;font-size:44px;font-weight:650}
+.tag{font-size:25px;color:#FF453A;background:#3A1D1C;border-radius:20px;padding:10px 20px}
+.row{position:absolute;left:50px;width:860px;height:170px;border-radius:36px;background:#2C2C2E;display:flex;align-items:center;gap:30px;padding:0 34px;font-size:37px;font-weight:600}
+.chk{flex:none;width:72px;height:72px;border-radius:36px;background:#30D158;color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800}
+.tile{position:absolute;width:440px;height:250px}
+.face{position:absolute;inset:0;border-radius:44px;background:#2C2C2E;color:#98989D;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700}
+.face.on{background:#0A84FF;color:#fff;opacity:0}
+.col{position:absolute;top:0;width:190px;height:320px;overflow:hidden}
+.col div{will-change:transform}
+.col span{display:block;height:320px;line-height:320px;font-size:300px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}
+.btn{position:absolute;left:100px;width:720px;height:140px}
+.btn div{position:absolute;inset:0;border-radius:70px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700;background:linear-gradient(#3D9BFF,#0A84FF)}
 </style>
 </head>
 <body>
 <div id="stage">
- <div class="a card" id="brand"><span class="dot"></span>GrowBiz</div>
+<div id="brand"><i></i>GrowBiz</div>
 
- <section class="s">
-  <div class="a c eb" style="top:270px;color:#FF3B30" data-in="0">The silent trap</div>
-  <div class="a c h" style="top:340px" data-in="0.05">Working Alone.</div>
-  <div class="a card note" style="top:580px" data-in="0.5" data-f><span class="ico">!</span>“I’ll start tomorrow”</div>
-  <div class="a card note" style="top:790px" data-in="1.4" data-f><span class="ico">!</span>“Nobody is watching”</div>
-  <div class="a card note" style="top:1000px" data-in="2.3" data-f><span class="ico">!</span>“I don’t need help”</div>
-  <div class="a card note" style="top:1210px" data-in="3.2" data-f><span class="ico">!</span>“Next Monday for sure”</div>
- </section>
+<section class="shot" id="s1">
+ <div class="abs eyebrow" style="top:250px" data-in="0.05">THE NOISE</div>
+ <h1 class="abs" style="top:320px" data-in="0.15">Just Figure<br>It Out.</h1>
+</section>
 
- <section class="s">
-  <div class="a card sheet" data-in="0" data-y="700"></div>
-  <div class="a c h" style="top:380px" data-in="0.3">Your Path</div>
-  <div class="a row" style="top:600px" data-in="0.9"><span class="ico">✓</span>Clear daily target</div>
-  <div class="a row" style="top:810px" data-in="2.1"><span class="ico">✓</span>Someone keeping score</div>
-  <div class="a row" style="top:1020px" data-in="3.3"><span class="ico">✓</span>Honest feedback loop</div>
-  <div class="a row" style="top:1230px" data-in="4.5"><span class="ico">✓</span>Zero room for excuses</div>
- </section>
+<section class="shot" id="s2">
+ <div class="card anim" id="sheet" style="position:absolute;left:60px;top:260px;width:960px;height:1220px">
+  <h1 style="text-align:center;padding-top:90px">A Real Map</h1>
+ </div>
+</section>
 
- <section class="s">
-  <div class="a c h" style="top:340px" data-in="0">Build the system.</div>
-  <div class="a" id="track"><div class="a" id="fill"></div></div>
-  <div class="a tile" style="left:80px;top:680px" data-in="0.2"><i>Show Up</i><em>Show Up</em></div>
-  <div class="a tile" style="left:560px;top:680px" data-in="0.3"><i>Own It</i><em>Own It</em></div>
-  <div class="a tile" style="left:80px;top:950px" data-in="0.4"><i>Report Back</i><em>Report Back</em></div>
-  <div class="a tile" style="left:560px;top:950px" data-in="0.5"><i>Consistent</i><em>Consistent</em></div>
-  <div class="a tile" style="left:80px;top:1220px" data-in="0.6"><i>Trusted</i><em>Trusted</em></div>
-  <div class="a tile" style="left:560px;top:1220px" data-in="0.7"><i>Unstoppable</i><em>Unstoppable</em></div>
- </section>
+<section class="shot" id="s3">
+ <h1 class="abs" style="top:270px;font-size:80px" data-in="8e-2">Guidance is a system</h1>
+ <div class="abs" style="top:440px;height:24px;border-radius:12px;background:#2C2C2E;overflow:hidden"><div id="fill" class="anim" style="height:24px;background:#0A84FF;transform-origin:left"></div></div>
+</section>
 
- <section class="s">
-  <div class="a card sheet" style="top:430px;height:900px" data-in="0"></div>
-  <div class="a c eb" style="top:540px" data-in="0.2">Consistency Score</div>
-  <div class="a" id="odo" style="left:255px;top:670px;width:570px;height:260px" data-in="0.2">
-   <div class="digit" style="left:0"><div></div></div><div class="digit" style="left:150px"><div></div></div><div class="digit" style="left:300px"><div></div></div>
-   <span class="a blue" style="left:450px;top:90px;font-size:130px;font-weight:700">%</span>
-  </div>
-  <div class="a pill" style="left:200px;top:1060px;width:680px;height:140px;background:#34C759;font-size:48px" data-in="5">✓ Trusted &amp; Reliable</div>
- </section>
+<section class="shot" id="s4">
+ <div class="card abs" style="top:400px;height:900px" data-in="0.1">
+  <h1 style="font-size:72px;padding-top:90px">Clarity Score</h1>
+  <div id="odo" class="anim" style="position:absolute;left:105px;top:260px;width:710px;height:320px"></div>
+  <div id="badge" class="anim" style="position:absolute;left:180px;top:680px;width:560px;height:120px;line-height:120px;border-radius:60px;background:#30D158;color:#fff;font-size:48px;font-weight:750">✓ Guided Right</div>
+ </div>
+</section>
 
- <section class="s">
-  <div class="a c h" style="top:690px" data-in="0">Nobody Gets Far</div>
-  <div class="a pill h" style="left:250px;top:880px;width:580px;height:210px;background:#007AFF" data-in="1.2">Alone.</div>
- </section>
+<section class="shot" id="s5">
+ <h1 class="abs" style="top:680px;font-size:128px" data-in="0.15" data-y="140">Not Answers.</h1>
+ <div class="abs" style="top:900px;height:200px;line-height:200px;border-radius:100px;background:#0A84FF;color:#fff;font-size:88px;font-weight:750;letter-spacing:-.03em" data-in="1.3" data-y="160">A Better Question.</div>
+</section>
 
- <section class="s">
-  <div class="a card sheet" style="top:480px;height:700px" data-in="0" data-y="600"></div>
-  <div class="a c eb" style="top:570px" data-in="0.2">GrowBiz</div>
-  <div class="a c h" style="top:660px;font-size:80px" data-in="0.35">Lock In Your Streak.</div>
-  <div class="a" id="ring" style="left:190px;top:890px;width:700px;height:150px;border:6px solid #34C759;border-radius:80px;opacity:0"></div>
-  <div class="a" id="btn" style="left:190px;top:890px;width:700px;height:150px" data-in="0.6">
-   <div class="a pill" id="b1" style="inset:0;background:linear-gradient(#218cff,#007AFF);font-size:52px">Follow GrowBiz</div>
-   <div class="a pill" id="b2" style="inset:0;background:#34C759;font-size:52px;opacity:0">✓ Following GrowBiz</div>
-  </div>
-  <div class="a c" style="top:1300px;font-size:54px;font-weight:600" data-in="4.2">Comment <span class="blue">ACCOUNTABLE</span></div>
- </section>
+<section class="shot" id="s6">
+ <div class="card abs" style="top:400px;height:780px" data-in="0.1" data-y="500">
+  <div style="margin:70px auto 40px;width:150px;height:150px;line-height:150px;border-radius:40px;background:#0A84FF;color:#fff;font-size:62px;font-weight:800">GB</div>
+  <h1 style="font-size:82px">Find A Real Guide.</h1>
+  <div class="btn anim" id="btn" style="top:520px"><div>Follow GrowBiz</div><div id="done" style="background:#30D158;opacity:0">✓ Following GrowBiz</div></div>
+  <div id="ring" class="anim" style="position:absolute;left:390px;top:520px;width:140px;height:140px;border-radius:70px;border:5px solid #30D158;opacity:0"></div>
+ </div>
+ <div class="abs" style="top:1310px;font-size:58px;font-weight:700" data-in="4.2">Comment <b>GUIDANCE</b></div>
+</section>
 
- <div class="a" id="cap"><span></span></div>
+<div id="cap"><div id="capin" class="anim"></div></div>
 </div>
 
 <script>
-const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const clamp=x=>Math.max(0,Math.min(1,x));
-const spring=x=>x<=0?0:x>=1.2?1:1-Math.exp(-7*x)*Math.cos(8*x);
-const ease=x=>1-Math.pow(1-clamp(x),3);
-const bump=x=>x>0&&x<1?Math.sin(Math.PI*x):0;
-const shots=$$('.s'),tiles=$$('.tile'),reels=$$('.digit>div');
-reels.forEach(r=>r.innerHTML=[0,1,2,3,4,5,6,7,8,9,0].map(n=>`<p>${n}</p>`).join(''));
-const TILE=[1,2,3,4,5,6]; // activation times within shot 3
-const caps=['Going *solo* feels easy','Until nobody *notices*','Now you have a *path*','And someone keeping *score*','Show up, then *report* back','Small wins start to *stack*','Consistency becomes *visible*','That is how *trust* is built','Progress needs *people*','Find who keeps you *honest*','Start your *streak* today','Type the word *below*'];
-let lastCap=-1;
+const $=s=>document.querySelector(s), clamp=x=>Math.min(1,Math.max(0,x));
+const DUR=48, prog=(t,a,d)=>clamp((t-a)/d);
+// cubic-bezier(.22,1,.36,1) for slides
+function ease(x){let lo=0,hi=1,u=x;const c=(u,a,b)=>3*a*u*(1-u)**2+3*b*u*u*(1-u)+u**3;
+ for(let i=0;i<18;i++){u=(lo+hi)/2;c(u,.22,.36)<x?lo=u:hi=u}return x<=0?0:x>=1?1:c(u,1,1)}
+// damped spring for overshoot
+const spring=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9*x);
+const set=(el,x,y,s,o)=>{el.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;if(o!==undefined)el.style.opacity=o};
+function add(parent,cls,html,css){const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.cssText=css;parent.appendChild(e);return e}
 
-window.renderAtTime=function(t){
- t=Math.max(0,Math.min(48,t));
- const n=Math.min(5,Math.floor(t/8)),u=t-n*8;
- shots.forEach((s,i)=>{
+const notes=['Copy this guy','10x everything','It worked for me','Ignore the details','Just hustle harder']
+ .map((n,i)=>add($('#s1'),'card note anim',`<span>${n}</span><span class="tag">Advice</span>`,`top:${620+i*190}px`));
+const rows=['Shows where you are','Shows where you’re going','Tells you what to do next','Corrects you before it’s expensive']
+ .map((n,i)=>add($('#sheet'),'row anim',`<span class="chk">✓</span>${n}`,`top:${300+i*205}px`));
+const tiles=['Direction','Feedback','Framework','Accountability','Fit','Independence']
+ .map((n,i)=>add($('#s3'),'tile anim',`<div class="face">${n}</div><div class="face on">${n}</div>`,`left:${80+(i%2)*480}px;top:${540+Math.floor(i/2)*290}px`));
+const cols=[0,1,2].map(i=>add($('#odo'),'col','<div>'+[0,1,2,3,4,5,6,7,8,9,0].map(d=>`<span>${d}</span>`).join('')+'</div>',`left:${i*190}px`));
+add($('#odo'),'','%','position:absolute;left:575px;top:110px;font-size:130px;font-weight:700;color:#98989D');
+
+const caps=[
+ [0,'Everyone has <b>advice</b> for you'],[4,'But noise is not <b>direction</b>'],
+ [8,'Good guidance gives you a <b>map</b>'],[12,'And catches mistakes <b>early</b>'],
+ [16,'Real mentors build a <b>system</b>'],[20,'So one day you lead <b>yourself</b>'],
+ [24,'Confusion turns into <b>clarity</b>'],[28,'You know your <b>next</b> move'],
+ [32,'Great guides don’t just <b>tell</b> you'],[36,'They help you <b>think</b> better'],
+ [40,'Stop guessing and find a <b>guide</b>'],[44,'Want help? Comment <b>GUIDANCE</b>']];
+
+function draw(t){
+ t=Math.min(DUR,Math.max(0,t));
+ const n=Math.min(5,Math.floor(t/8)), l=t-n*8;
+ document.querySelectorAll('.shot').forEach((s,i)=>{
   s.style.visibility=i===n?'visible':'hidden';
-  s.style.opacity=i===n?(n<5?clamp((8-u)/.3):1):0;
- });
- $$('[data-in]',shots[n]).forEach((e,i)=>{
-  const d=u-e.dataset.in,p=spring(d),y=(e.dataset.y||90)*(1-p);
-  const f=e.hasAttribute('data-f')?Math.sin(u*1.6+i)*6*clamp(d):0;
-  e.style.opacity=clamp(d/.25+(t<8&&e.dataset.in<.1?.5:0));
-  e.style.transform=`translate3d(0,${y+f}px,0) scale(${.94+.06*p})`;
- });
+  s.style.opacity=i!==n?0:n<5?1-prog(l,7.75,.25):1});
+ document.querySelectorAll('#s'+(n+1)+' [data-in]').forEach(e=>{
+  const p=prog(l,+e.dataset.in,.9);
+  set(e,0,(1-spring(p))*(+e.dataset.y||60),1,clamp(p*4))});
+
+ let c=0;caps.forEach((v,i)=>{if(t>=v[0])c=i});
+ const cap=$('#capin'), cp=prog(t,caps[c][0],.4);
+ cap.innerHTML=caps[c][1];set(cap,0,(1-ease(cp))*30,1,clamp(cp*3));
+
+ if(n===0)notes.forEach((e,i)=>{const p=prog(l,.4+i*.55,.9),s=spring(p);
+  set(e,(1-s)*(i%2?120:-120),Math.sin(t*1.8+i*1.7)*7*p,.8+.2*s,clamp(p*4))});
+ if(n===1){
+  const p=prog(l,0,1);set($('#sheet'),0,(1-spring(p))*700,1,clamp(.25+p*4));
+  rows.forEach((e,i)=>{const q=prog(l,1.2+i*1.1,.7);set(e,(1-spring(q))*100,0,1,clamp(q*4))})}
  if(n===2){
-  let done=0;
-  tiles.forEach((e,i)=>{
-   const d=u-TILE[i];done+=ease(d/.6);
-   e.querySelector('em').style.opacity=clamp(d/.2);
-   e.style.transform+=` scale(${1+.08*bump(d/.45)})`;
-  });
-  $('#fill').style.transform=`scaleX(${done/6})`;
- }
+  $('#fill').style.transform=`scaleX(${prog(l,.9,5.1)})`;
+  tiles.forEach((e,i)=>{const p=prog(l,.1+i*.07,.7),on=l-(.9+i*.85);
+   set(e,0,(1-spring(p))*80,1+.09*Math.sin(Math.PI*prog(on,0,.4)),clamp(p*4));
+   e.lastChild.style.opacity=clamp(on/.2)})}
  if(n===3){
-  const x=clamp((u-.6)/4.2),v=100*x*x*(3-2*x);
-  const pos=[Math.max(0,v-99),Math.floor(v/10)%10+Math.max(0,v%10-9),v%10];
-  if(v>=100)pos.splice(0,3,1,10,10);
-  reels.forEach((r,i)=>r.style.transform=`translate3d(0,${-260*pos[i]}px,0)`);
-  const h=clamp(v-99),d=clamp(v-9);
-  reels[0].parentNode.style.opacity=h;reels[1].parentNode.style.opacity=d;
-  $('#odo').style.transform+=` translate3d(${-75*((1-h)+(1-d))}px,0,0)`;
- }
+  const x=prog(l,.6,4.6), v=100*(x<.5?4*x**3:1-(-2*x+2)**3/2);
+  const o=v%10, h=clamp(v-99), tn=clamp(v-9);
+  [h,Math.floor(v/10)+Math.max(0,o-9),o].forEach((d,i)=>set(cols[i].firstChild,0,-d*320,1));
+  cols[0].style.opacity=h;cols[1].style.opacity=tn;
+  set($('#odo'),-(2-h-tn)*95,0,1);
+  const b=prog(l,5.3,.9);set($('#badge'),0,0,.4+.6*spring(b),clamp(b*4))}
  if(n===5){
-  const d=u-2.8,on=clamp(d/.2);
-  $('#btn').style.transform+=` scale(${1-.07*bump((d+.15)/.35)})`;
-  $('#b1').style.opacity=1-on;$('#b2').style.opacity=on;
-  const k=clamp(d/.8);
-  $('#ring').style.opacity=d>0?.8*(1-k):0;
-  $('#ring').style.transform=`scale(${1+.18*ease(k)},${1+.7*ease(k)})`;
- }
- const c=Math.min(11,Math.floor(t/4)),cd=t-c*4,cap=$('#cap');
- if(c!==lastCap){cap.firstChild.innerHTML=caps[c].replace(/\*(.+)\*/,'<b>$1</b>');lastCap=c}
- cap.style.opacity=c===11?clamp(cd/.25):Math.min(clamp(.3+cd/.25),clamp((4-cd)/.2));
- cap.style.transform=`translate3d(0,${24*(1-ease(cd/.4))}px,0)`;
-};
+  const press=Math.sin(Math.PI*prog(l,3,.3)), r=prog(l,3.15,.9);
+  set($('#btn'),0,0,1-.07*press);
+  $('#done').style.opacity=prog(l,3.15,.2);
+  set($('#ring'),0,0,1+ease(r)*5,r>0?1-r:0)}
+}
 
-/* ---------- sound ---------- */
-const EV=[];
-const add=(k,...ts)=>ts.forEach(t=>EV.push([t,k]));
-add('tap',.5,1.4,2.3,3.2,8.9,10.1,11.3,12.5,...TILE.map(x=>16+x));
-add('swish',8,16,24,32,40);
-add('chime',22.6,29,42.8);
-add('tap',33.2,44.2);
-EV.sort((a,b)=>a[0]-b[0]);
-function tone(ac,when,f0,f1,dur,vol,type='sine'){
- const o=ac.createOscillator(),g=ac.createGain();
- o.type=type;o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+dur);
- g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.008);
- g.gain.exponentialRampToValueAtTime(.0001,when+dur);
- o.connect(g).connect(ac.destination);o.start(when);o.stop(when+dur+.02);
-}
-function play(ac,k,w){
- if(k==='tap')tone(ac,w,880,320,.04,.12);
- else if(k==='swish')tone(ac,w,180,460,.18,.07,'triangle');
- else{tone(ac,w,587.33,587.33,.35,.11);tone(ac,w+.12,880,880,.5,.1)}
-}
-/* Returns the soundtrack as a WAV data URL, for muxing in FFmpeg */
-window.renderAudioWAV=async function(){
- const sr=48000,ac=new OfflineAudioContext(1,sr*48,sr);
- EV.forEach(([t,k])=>play(ac,k,t));
- const d=(await ac.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2));
- const str=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
- str(0,'RIFF');v.setUint32(4,36+d.length*2,true);str(8,'WAVEfmt ');
- v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);
- v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,d.length*2,true);
- d.forEach((s,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true));
- return new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(new Blob([v],{type:'audio/wav'}))});
-};
+// ---------- Sound ----------
+let ac,master;
+function tone(f1,f2,dur,vol,type='sine',delay=0){
+ const s=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+ o.type=type;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+dur);
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol,s+.006);
+ g.gain.exponentialRampToValueAtTime(.0001,s+dur);
+ o.connect(g).connect(master);o.start(s);o.stop(s+dur+.02)}
+const sfx={tap:()=>tone(880,320,.04,.18),swish:()=>tone(180,460,.18,.1,'triangle'),
+ chime:()=>{tone(587.33,587.33,.35,.14);tone(880,880,.55,.12,'sine',.11)}};
+const events=[
+ ...[0,1,2,3,4].map(i=>[.4+i*.55,'tap']),
+ ...[8,16,24,32,40].map(x=>[x+.02,'swish']),
+ ...[0,1,2,3].map(i=>[9.2+i*1.1,'tap']),
+ ...[0,1,2,3,4,5].map(i=>[16.9+i*.85,'tap']),
+ [22,'chime'],[29.3,'chime'],[32.15,'tap'],[33.3,'tap'],[40.1,'tap'],[43,'tap'],[43.15,'chime']];
 
-window.renderOfflineWAV=window.renderAudioWAV;
-
-/* ---------- fit + preview ---------- */
-function fit(){
- const s=Math.min(innerWidth/1080,innerHeight/1920);
- $('#stage').style.transform=`translate3d(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px,0) scale(${s})`;
-}
-addEventListener('resize',fit);fit();
-renderAtTime(0);
-if(!navigator.webdriver&&!location.search.includes('render')){
- let start=performance.now(),prev=0,ac=null;
- addEventListener('pointerdown',()=>{ // tap: unlock sound and restart
-  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  ac.resume();start=performance.now();prev=-.01;
- });
- (function loop(now){
-  const t=Math.max(0,((now||start)-start)/1000)%48;
-  if(t<prev)prev=-.01;
-  if(ac)EV.forEach(([e,k])=>{if(e>prev&&e<=t)play(ac,k,ac.currentTime)});
-  prev=t;renderAtTime(t);requestAnimationFrame(loop);
- })();
-}
+// ---------- Preview + capture ----------
+let manual=location.search.includes('render'), start=null, last=-1;
+window.renderAtTime=t=>{manual=true;draw(t)};
+function loop(now){
+ if(manual)return;
+ if(start===null)start=now;
+ const t=((now-start)/1000)%DUR;
+ if(t<last)last=-1;
+ if(ac)events.forEach(([at,k])=>{if(at>last&&at<=t&&t-at<.25)sfx[k]()});
+ last=t;draw(t);requestAnimationFrame(loop)}
+addEventListener('pointerdown',()=>{
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;master.connect(ac.destination);start=null;last=-1}
+ ac.resume()});
+const fit=()=>$('#stage').style.transform=`scale(${Math.min(innerWidth/1080,innerHeight/1920)})`;
+addEventListener('resize',fit);fit();draw(0);
+if(!manual)requestAnimationFrame(loop);
 </script>
 </body>
 </html>
