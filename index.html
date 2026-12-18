@@ -1,166 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>What Skill-Building Actually Looks Like</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside The Ecosystem — @Digital.Amna (Midnight iOS)</title>
 <style>
-:root{--cream:#F7F3EC;--paper:#FFFDF8;--hair:#E8E2D5;--green:#1F5E3D;--sage:#6FA287;--rust:#C25B3A;--ink:#1A1A1A;--mut:#6B6459;
---sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;--ser:"New York","Iowan Old Style",Georgia,serif}
-html,body{margin:0;height:100%;background:#111;overflow:hidden}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--cream);transform-origin:0 0;overflow:hidden;font-family:var(--sf);color:var(--ink)}
-#stage *{box-sizing:border-box}
+:root{--r:#0A84FF;--c:#FF453A;--ink:#FFFFFF;--ch:#30D158;--g:#8E8E93;--card:#1C1C1E;--hl:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;background:linear-gradient(180deg,#0B0B14 0%,#14141F 100%);overflow:hidden;transform-origin:0 0}
 .a{position:absolute;will-change:transform,opacity}
-.shot{position:absolute;inset:0;visibility:hidden}
-.c{left:0;width:1080px;text-align:center}
-.eb{font:700 34px/1 var(--sf);letter-spacing:.22em}
-.big{font:800 108px/1.02 var(--sf);letter-spacing:-.03em}
-.serif{font-family:var(--ser);font-style:italic;font-weight:400}
-.card{background:var(--paper);border:1px solid var(--hair);border-radius:36px}
-.row{left:110px;width:860px;height:112px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;font:600 42px var(--sf)}
-.bd{width:72px;height:72px;border-radius:36px;background:var(--green);color:var(--cream);font:700 40px/72px var(--sf);text-align:center;flex:none;will-change:transform,opacity}
-.tile{width:415px;height:220px;border-radius:36px;background:#F1EBDD;border:1px solid var(--hair)}
-.tl{position:absolute;inset:0;padding:42px 40px;font:800 66px/1 var(--sf);letter-spacing:-.02em}
-.tl small{display:block;margin-top:18px;font-size:40px;color:var(--mut)}
-.tg{position:absolute;inset:0;border-radius:36px;background:var(--green);color:var(--cream);will-change:opacity}
-.tg small{color:#C9DACF}
-.wd{display:inline-block;will-change:transform,opacity}
-.cap{display:inline-block;white-space:nowrap;background:var(--ink);color:var(--cream);font:600 42px/1 var(--sf);padding:28px 50px;border-radius:70px}
-.cap b{background:var(--green);font-weight:inherit;padding:2px .3em;border-radius:.35em}
-.bt{position:absolute;inset:0;border-radius:75px;display:flex;align-items:center;justify-content:center;font:700 56px var(--sf);will-change:opacity}
-.dg{height:300px;line-height:300px}
-#noise{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-
+.shot{position:absolute;inset:0;visibility:hidden;opacity:0}
+.eb{left:80px;top:270px;font-size:34px;font-weight:700;letter-spacing:.2em;color:var(--r)}
+.h{left:80px;width:920px;font-size:104px;font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.it{font-family:"New York",Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.card{left:80px;width:920px;height:150px;background:var(--card);border:1px solid var(--hl);border-radius:28px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-size:42px;font-weight:600}
+.tag{font-size:24px;font-weight:700;color:var(--c);letter-spacing:.08em}
+.hr{left:80px;width:920px;height:1px;background:var(--hl)}
+#top{left:50%;top:84px;margin-left:-190px;width:380px;height:84px;background:#2C2C2E;border:1px solid var(--hl);border-radius:42px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:700;z-index:9}
+#top i{width:16px;height:16px;border-radius:50%;background:var(--r)}
+#cap{left:50%;bottom:180px;width:940px;margin-left:-470px;height:104px;background:#2C2C2E;color:#fff;border-radius:52px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:600;white-space:nowrap;z-index:9}
+#cap b{color:#5AC8FA;font-weight:800;margin:0 .25em}
+.sheet{left:50px;top:360px;width:980px;height:1180px;background:#1C1C1E;border:1px solid var(--hl);border-radius:44px}
+.row{left:110px;width:860px;height:116px;display:flex;align-items:center;gap:30px;font-size:44px;font-weight:600}
+.chk{width:64px;height:64px;border-radius:50%;background:var(--ch);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.chk.q{background:transparent;color:var(--r);border:2px solid var(--r)}
+.tile{width:430px;height:230px;border-radius:32px;border:1px solid var(--hl);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700}
+.t0{background:var(--card)} .t1{background:var(--ch);color:#fff}
+.bar{left:80px;top:420px;width:920px;height:18px;background:var(--card);border-radius:9px;overflow:hidden}
+.fill{width:100%;height:100%;background:var(--r);transform-origin:0 50%;will-change:transform}
+.num{left:0;width:1080px;top:600px;text-align:center;font-size:360px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.pill{left:80px;top:1010px;padding:30px 52px;background:var(--r);color:#fff;border-radius:80px;font-size:68px;font-weight:700}
+.btn{left:240px;top:1010px;width:600px;height:150px;border-radius:75px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:#fff}
+.rip{left:440px;top:985px;width:200px;height:200px;border-radius:50%;border:6px solid var(--ch)}
 </style></head><body>
-<div id="stage"></div>
+<div id="stage">
+ <div id="top" class="a"><i></i>@Digital.Amna</div>
+ <div id="cap" class="a"></div>
+</div>
 <script>
-const $=s=>document.querySelector(s),C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),P=(t,s,d)=>C((t-s)/d),sm=x=>x*x*(3-2*x);
-const sp=p=>p>=1?1:p<=0?0:1-Math.exp(-8*p)*Math.cos(9*p);
-const put=(e,x,y,s,o)=>{e.style.transform=`translate3d(${x}px,${y}px,0) scale(${s})`;e.style.opacity=o};
-const pop=(e,t,st,dy=50,s0=.85,d=.55)=>{const p=P(t,st,d),k=sp(p);put(e,0,(1-k)*dy,s0+(1-s0)*k,C(p*6))};
-const mk=(p,cls,st,h)=>{const d=document.createElement('div');d.className=cls;d.style.cssText=st;d.innerHTML=h;p.appendChild(d);return d};
-const st=$('#stage');
-const sh=[0,1,2,3,4,5].map(()=>mk(st,'shot','',''));
-const pill=mk(st,'a c','top:86px;display:flex;justify-content:center','<div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 34px;border-radius:50px;font:600 34px/1 var(--sf)"><i style="width:18px;height:18px;border-radius:9px;background:var(--green)"></i>@amna.digital</div>');
-const capw=mk(st,'a c','bottom:180px;top:auto','');
-
-/* SHOT 1 */
-const myth=["Two weeks to income","Passive while I sleep","Laptop lifestyle","Work 1 hour a day","Guaranteed results"];
-const eb1=mk(sh[0],'a c eb','top:296px;color:var(--rust)','THE MYTH');
-const h1=mk(sh[0],'a c big','top:360px','Overnight<br>Success?');
-const i1=mk(sh[0],'a c serif','top:650px;font-size:86px;color:var(--mut)','it never was');
-const c1=myth.map((m,i)=>mk(sh[0],'a card row','top:'+(810+i*140)+'px;border-color:rgba(194,91,58,.5)',m+'<b style="color:var(--rust)">✕</b>'));
-
-/* SHOT 2 */
-const sheet=mk(sh[1],'a card','left:70px;top:250px;width:940px;height:1270px;border-radius:56px','');
-mk(sheet,'a','left:70px;top:70px;font:800 84px/1 var(--sf);letter-spacing:-.02em','The Whole Model');
-mk(sheet,'a serif','left:70px;top:182px;font-size:54px;color:var(--mut)','not a shortcut — a loop');
-const loop=["You learn a real skill","You build something small","You show it to real people","You fix what's broken","???"].map((x,i)=>{
- const last=i==4,r=mk(sheet,'a','left:70px;top:'+(330+i*160)+'px;width:800px;height:110px;display:flex;align-items:center;gap:36px','');
- const b=mk(r,'bd',last?'background:none;border:3px dashed var(--mut);color:var(--mut);line-height:66px':'',last?'?':'✓');
- mk(r,'',last?'font:700 56px var(--sf);color:var(--mut);display:flex;align-items:baseline;gap:28px':'font:600 46px var(--sf)',last?'???<span class="serif" style="font-size:40px">the open loop</span>':x);
- return [r,b]});
-
-/* SHOT 3 */
-mk(sh[2],'a c eb','top:296px;color:var(--green)','THE TIMELINE');
-mk(sh[2],'a c big','top:360px;font-size:96px','Slow. Then sudden.');
-const pct=mk(sh[2],'a','left:110px;top:548px;width:860px;text-align:right;font:700 34px var(--sf);color:var(--mut)','0%');
-mk(sh[2],'a','left:110px;top:610px;width:860px;height:28px;border-radius:14px;background:var(--hair)','');
-const fill=mk(sh[2],'a','left:110px;top:610px;width:860px;height:28px;border-radius:14px;background:var(--green);transform-origin:0 50%','');
-const tl=[["Day 1","show up"],["Day 30","rough drafts"],["Day 60","first proof"],["Day 90","real output"],["Month 6","compounding"],["???","yours next"]].map((x,i)=>{
- const el=mk(sh[2],'a tile','left:'+(i%2?555:110)+'px;top:'+(760+Math.floor(i/2)*250)+'px','');
- mk(el,'tl',`color:${i==5?'var(--mut)':'var(--ink)'}`,`${x[0]}<small class="serif">${x[1]}</small>`);
- return [el,i<5?mk(el,'tg','',`<div class="tl">${x[0]}<small class="serif">${x[1]}</small></div>`):null]});
-
-/* SHOT 4 */
-mk(sh[3],'a c eb','top:296px;color:var(--green)','THE HONEST SCORE');
-const ctr=mk(sh[3],'a','left:175px;top:560px;width:730px;height:300px','');
-const strip=(x,n)=>{const w=mk(ctr,'','position:absolute;left:'+x+'px;top:0;width:190px;height:300px;overflow:hidden','');
- return mk(w,'','position:absolute;left:0;top:0;width:190px;color:var(--green);font:800 300px/300px var(--sf);text-align:center;will-change:transform',Array.from({length:n},(_,i)=>`<div class="dg">${i%10}</div>`).join(''))};
-const dH=strip(0,2),dT=strip(190,11),dO=strip(380,101);
-mk(ctr,'','position:absolute;left:575px;top:25px;font:800 170px/300px var(--sf);color:var(--green)','%');
-const lab=mk(sh[3],'a c','top:900px;font:700 58px var(--sf);color:var(--mut)','Realistic Timeline');
-const badge=mk(sh[3],'a c','top:1040px;display:flex;justify-content:center','<div style="background:var(--sage);color:#0F2A1B;font:800 80px/1 var(--sf);padding:36px 80px;border-radius:100px">✓ 60–90 Days</div>');
-const sub4=mk(sh[3],'a c serif','top:1250px;font-size:50px;color:var(--mut)','not two weeks — not two years');
-const fl=(v,b)=>{const q=v/b,n=Math.floor(q),fr=q-n,z=(b==1?1:1.5)/b;return n+(fr>1-z?(fr-(1-z))/z:0)};
-
-/* SHOT 5 */
-mk(sh[4],'a c eb','top:640px;color:var(--green)','THE CATCH');
-const w5=mk(sh[4],'a c','top:730px;display:flex;justify-content:center;gap:34px;font:800 118px/1 var(--sf);letter-spacing:-.03em','');
-const words=["There’s","A",'<span class="serif" style="font-size:132px;letter-spacing:-.01em">Step</span>'].map(x=>mk(w5,'wd','',x));
-const p5=mk(sh[4],'a c','top:950px','<span style="display:inline-block;background:var(--green);color:var(--cream);font:800 92px/1 var(--sf);padding:34px 68px;border-radius:110px;letter-spacing:-.02em">Nobody Mentions.</span>');
-
-/* SHOT 6 */
-const card=mk(sh[5],'a card','left:70px;top:300px;width:940px;height:1220px;border-radius:56px','');
-mk(card,'','position:absolute;left:70px;top:70px;width:96px;height:96px;border-radius:48px;background:var(--green);color:var(--cream);font:700 44px/96px var(--sf);text-align:center','A');
-mk(card,'','position:absolute;left:194px;top:84px;font:600 40px/1 var(--sf)','@amna.digital');
-mk(card,'serif','position:absolute;left:194px;top:132px;font-size:34px;color:var(--mut)','creator');
-const h6=mk(card,'a','left:70px;top:240px;width:820px;font:800 100px/1.04 var(--sf);letter-spacing:-.03em','See The<br>Full Timeline.');
-const s6=mk(card,'a serif','left:70px;top:490px;font-size:62px;color:var(--mut)','no hype, just steps');
-const btn=mk(card,'a','left:190px;top:650px;width:560px;height:150px','');
-const b1=mk(btn,'bt','background:var(--green);color:var(--cream)','Follow');
-const b2=mk(btn,'bt','background:var(--sage);color:#0F2A1B;opacity:0','✓ Following');
-const rip=mk(btn,'a','left:130px;top:-75px;width:300px;height:300px;border-radius:150px;background:rgba(31,94,61,.35);opacity:0','');
-const pr6=mk(card,'a','left:0;top:900px;width:940px;text-align:center;font:800 92px/1.2 var(--sf);letter-spacing:-.02em','Comment <span style="display:inline-block;background:var(--green);color:var(--cream);padding:0 34px;border-radius:26px">START</span>');
-mk(card,'serif','position:absolute;left:0;top:1050px;width:940px;text-align:center;font-size:48px;color:var(--mut)','and I’ll send the full timeline');
-mk(st,'','position:absolute;inset:0;pointer-events:none','').id='noise';
-
-/* CAPTIONS: [start,end,before,highlight,after] */
-const CP=[[.4,3.9,'Everyone wants the ','overnight',' version'],[4,7.9,'Two weeks to ','income','. Passive.'],[8.2,12,'Real skill-building is a ','loop',''],[12.2,15.9,'Learn, build, ship, ','feedback',''],
-[16.2,19.9,'Day one isn’t ','glamorous',''],[20,23.9,'Day ','thirty',' isn’t either'],[24.2,28.2,'Between day sixty and ','ninety',''],[28.6,31.9,'Something shifts — you have ','proof',''],
-[32.2,35.9,'Not promises. ','Proof.',''],[36,39.9,'One step nobody ','talks about',''],[40.2,43.9,'I’ll send the full ','timeline',''],[44.2,47.9,'Comment ','START',' — no hype']];
-let ci=-2;
-const SH=[0,8,16,24,32,40];
-
-window.DURATION=48;
-window.renderAtTime=function(t){
- SH.forEach((s,i)=>{const on=t>=s&&(t<s+8||i==5);sh[i].style.visibility=on?'visible':'hidden';sh[i].style.opacity=i<5?C((s+8-t)/.25):1});
- pop(pill,t,0,-30,.95,.5);
- /* 1 */
- pop(eb1,t,.05,20,.95,.5);pop(h1,t,.15,60,.9,.55);pop(i1,t,.45,30,.95,.6);
- c1.forEach((e,i)=>{const p=P(t,.3+.25*i,.6),k=sp(p);put(e,0,(1-k)*80+Math.sin(t*1.6+i)*5*C(p*3),.8+.2*k,C(p*6))});
- /* 2 */
- {const k=sp(P(t,8,.85));put(sheet,0,(1-k)*1700,1,1);
- loop.forEach(([r,b],i)=>{const s=8.9+.8*i,p=P(t,s,.5),k=sp(p),q=P(t,s+.12,.5);put(r,(1-k)*-40,0,1,C(p*5));put(b,0,0,.2+.8*sp(q),C(q*8))})}
- /* 3 */
- {const v=sm(P(t,16.9,5.1));fill.style.transform=`translate3d(0,0,0) scale(${Math.max(v,.0001)},1)`;pct.textContent=Math.round(v*100)+'%';
- tl.forEach(([e,g],i)=>{const s=16.7+.9*i,p=P(t,s,.5),k=sp(p),pu=1+.06*Math.sin(Math.PI*P(t,s+.1,.4));put(e,0,(1-k)*40,(.8+.2*k)*pu,C(p*6));if(g)g.style.opacity=P(t,s+.1,.3)})}
- /* 4 */
- {const v=100*sm(P(t,24.6,3.9));dO.style.transform=`translate3d(0,${-fl(v,1)*300}px,0)`;dT.style.transform=`translate3d(0,${-fl(v,10)*300}px,0)`;dH.style.transform=`translate3d(0,${-fl(v,100)*300}px,0)`;
- pop(ctr,t,24.2,40,.9,.5);pop(lab,t,24.5,30,.95,.5);pop(badge,t,28.5,0,.3,.7);pop(sub4,t,29.6,20,.95,.6)}
- /* 5 */
- words.forEach((w,i)=>pop(w,t,32.3+.12*i,70,.9,.6));pop(p5,t,33.2,70,.85,.65);
- /* 6 */
- {const k=sp(P(t,40.1,.85));put(card,0,(1-k)*1500,1,1);pop(h6,t,40.6,40,.95,.6);pop(s6,t,41,30,.95,.6);
- const down=P(t,44,.1),up=P(t,44.1,.3),sc=1-.06*down*(1-sp(up)),p=P(t,41.5,.55),kk=sp(p);
- put(btn,0,(1-kk)*40,(.85+.15*kk)*sc,C(p*6));const o=P(t,44.08,.2);b1.style.opacity=1-o;b2.style.opacity=o;
- const pr=P(t,44,.7);put(rip,0,0,.3+1.9*pr,pr>0?.4*(1-pr):0);pop(pr6,t,45.2,40,.85,.6)}
- /* captions */
- let idx=-1;CP.forEach((c,i)=>{if(t>=c[0]&&t<c[1])idx=i});
- if(idx!==ci){ci=idx;capw.innerHTML=idx<0?'':`<div class="cap">${CP[idx][2]}<b>${CP[idx][3]}</b>${CP[idx][4]}</div>`}
- if(idx>=0){const c=CP[idx],p=P(t,c[0],.25),k=sp(p);put(capw,0,(1-k)*20,.96+.04*k,Math.min(C(p*4),C((c[1]-t)/.2)))}else capw.style.opacity=0;
-};
-
-/* SOUND — events shared with the exported WAV */
-const EV=[];
-for(let i=0;i<5;i++)EV.push([.3+.25*i,'t']);
-[7.85,15.85,23.85,31.85,39.85].forEach(x=>EV.push([x,'s']));
-for(let i=0;i<5;i++)EV.push([8.9+.8*i,'t']);
-for(let i=0;i<6;i++)EV.push([16.7+.9*i,'t']);
-EV.push([22,'c'],[28.5,'c'],[32.4,'t'],[33.3,'t'],[44,'c'],[45.3,'t']);
-EV.sort((a,b)=>a[0]-b[0]);
-let AC;
-function sfx(k){const c=AC,n=c.currentTime,m=c.createGain(),lp=c.createBiquadFilter();m.gain.value=.9;lp.type='lowpass';lp.frequency.value=6000;m.connect(lp);lp.connect(c.destination);
- const o=(ty,f0,f1,d,g,at=0,a=.004)=>{const x=c.createOscillator(),y=c.createGain();x.type=ty;x.frequency.setValueAtTime(f0,n+at);x.frequency.exponentialRampToValueAtTime(f1,n+at+d);
-  y.gain.setValueAtTime(0,n+at);y.gain.linearRampToValueAtTime(g,n+at+a);y.gain.exponentialRampToValueAtTime(.0001,n+at+d);x.connect(y);y.connect(m);x.start(n+at);x.stop(n+at+d+.02)};
- if(k=='t'){o('sine',880,320,.05,.2);o('triangle',880,320,.05,.12)}
- else if(k=='s')o('triangle',180,460,.18,.12,0,.08);
- else{o('sine',587.33,587.33,.7,.2);o('sine',1174.66,1174.66,.7,.04);o('sine',880,880,.8,.2,.13);o('sine',1760,1760,.8,.04,.13)}}
-let playing=false,t0=0,fi=0;
-function frame(now){if(!playing)return;let t=(now-t0)/1000;if(t>=48){t0=now;t=0;fi=0}
- renderAtTime(t);while(fi<EV.length&&EV[fi][0]<=t){if(AC&&t-EV[fi][0]<.2)sfx(EV[fi][1]);fi++}requestAnimationFrame(frame)}
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+const stage=document.getElementById('stage'),cap=document.getElementById('cap');
+const E=(c,p,h,st)=>{const e=document.createElement('div');e.className='a '+(c||'');e.innerHTML=h||'';if(st)e.style.cssText=st;p.appendChild(e);return e};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sp=x=>{x=clamp(x);return x>=1?1:1-Math.exp(-7*x)*Math.cos(10*x)};
+// anim: spring entrance from offset (fy) and scale (fs) after delay d
+const A=(e,lt,d,fy=60,fs=.92,dur=.7)=>{const p=(lt-d)/dur;if(p<=0){e.style.opacity=0;return}
+ const s=sp(p);e.style.opacity=clamp(p*4);e.style.transform=`translate3d(0,${fy*(1-s)}px,0) scale(${fs+(1-fs)*s})`};
+const mk=()=>{const s=document.createElement('div');s.className='shot';stage.insertBefore(s,stage.firstChild);return s};
+const S=[];
+// SHOT 1
+{const s=mk(),eb=E('eb',s,'THE STORE'),h=E('h',s,'Buy. Download. Done.','top:340px'),it=E('h it',s,'<span style="color:var(--r)">that’s it?</span>','top:560px;font-size:96px');
+ const L=['One-time payment','Instant download','No support','No community','No path'];
+ const cs=L.map((l,i)=>E('card',s,`<span>${['Buy','Download','Support','Community','Path'][i]}</span><span class="tag">${l.toUpperCase()}</span>`,`top:${780+i*170}px`));
+ S.push(lt=>{A(eb,lt,.1,30,1);A(h,lt,.2,50,.96);A(it,lt,.5,40,1);
+  cs.forEach((c,i)=>{A(c,lt,.3+i*.35,120,.85);const p=(lt-.3-i*.35)/.7;if(p>1)c.style.transform=`translate3d(0,${Math.sin(lt*1.6+i)*5}px,0)`})});}
+// SHOT 2
+{const s=mk(),sh=E('sheet',s,'','top:360px'),t=E('h',s,'Inside A Skill-First Platform','left:110px;width:860px;top:410px;font-size:70px'),
+ sub=E('h it',s,'what happens after you pay','left:110px;top:620px;font-size:56px;color:var(--g)');
+ const R=['Structured learning path','Live community feedback','Accountability built in','Skills that compound','???'];
+ const rs=R.map((r,i)=>E('row',s,`<span class="chk ${i==4?'q':''}">${i==4?'?':'✓'}</span><span style="${i==4?'color:var(--r)':''}">${r}</span>`,`top:${760+i*135}px`));
+ const hs=R.map((r,i)=>E('hr',s,'',`top:${760+i*135-9}px;left:110px;width:860px`));
+ S.push(lt=>{A(sh,lt,0,1560,1,.9);A(t,lt,.35,40,1);A(sub,lt,.6,30,1);
+  rs.forEach((r,i)=>{A(r,lt,.8+i*.5,50,.95);hs[i].style.opacity=lt>.8+i*.5?1:0})});}
+// SHOT 3
+{const s=mk(),eb=E('eb',s,'THE LAYERS'),h=E('h',s,'Six layers.','top:330px'),
+ bar=E('bar',s,'<div class="fill" id="fill"></div>'),pc=E('',s,'','left:80px;top:470px;font-size:34px;font-weight:700;color:var(--g)');
+ const L=['Course','Feedback','Community','Accountability','Practice','???'];
+ const ts=L.map((l,i)=>{const e=E('tile t0',s,l,`left:${i%2?570:80}px;top:${600+Math.floor(i/2)*290}px`);
+  if(i==5)e.style.color='var(--r)';return e});
+ const ov=L.map((l,i)=>i<5?E('tile t1',s,l,`left:${i%2?570:80}px;top:${600+Math.floor(i/2)*290}px`):null);
+ const fill=bar.firstChild;
+ S.push(lt=>{A(eb,lt,.1,30,1);A(h,lt,.2,50,1);A(bar,lt,.3,20,1);
+  const pr=clamp((lt-1)/5.5);fill.style.transform=`scaleX(${pr})`;pc.textContent=Math.round(pr*100)+'%';
+  ts.forEach((t,i)=>{A(t,lt,.4+i*.1,40,.9,.5);const d=.8+i*1.0,p=(lt-d)/.5;
+   if(ov[i]){ov[i].style.opacity=lt>d?1:0;const pu=lt>d&&p<1?1+.08*Math.sin(p*Math.PI):1;ov[i].style.transform=`scale(${pu})`}})});}
+// SHOT 4
+{const s=mk(),eb=E('eb',s,'LEGITIMACY CHECK'),num=E('num',s,'0%'),
+ bd=E('',s,'<span style="font-size:48px">✓</span>&nbsp; Skill-First Confirmed','left:140px;top:1110px;width:800px;height:140px;background:var(--ch);color:#fff;border-radius:70px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700');
+ const hl=E('hr',s,'','top:560px'),hl2=E('hr',s,'','top:1000px');
+ S.push(lt=>{A(eb,lt,.1,30,1);A(num,lt,.2,60,.9);const p=clamp((lt-.8)/4.5);const v=Math.round((1-Math.pow(1-p,3))*100);
+  num.textContent=v+'%';num.style.color=v==100?'var(--ink)':'var(--ink)';hl.style.opacity=hl2.style.opacity=1;A(bd,lt,5.5,30,.4,.8)});}
+// SHOT 5
+{const s=mk(),l1=E('h',s,'A Store Sells <span class="it" style="color:var(--r)">Files.</span>','top:640px;font-size:112px;text-align:center'),
+ l2=E('pill',s,'An Ecosystem Builds You.','left:90px;top:1000px;font-size:62px');
+ S.push(lt=>{A(l1,lt,.3,90,.95,.9);A(l2,lt,2.2,90,.9,.9)});}
+// SHOT 6
+{const s=mk(),c=E('sheet',s,'','top:360px;height:1180px'),h=E('h',s,'Know The Difference.','left:110px;width:860px;top:430px;font-size:96px'),
+ it=E('h it',s,'before you pay','left:110px;top:720px;font-size:80px;color:var(--r)'),
+ b0=E('btn',s,'Follow','background:var(--r);top:960px'),b1=E('btn',s,'✓ Following','background:var(--ch);top:960px;opacity:0'),
+ rip=E('rip',s,'','top:935px'),cm=E('h',s,'Comment <span class="it" style="color:var(--r)">INSIDE</span>','top:1230px;font-size:84px;text-align:center');
+ S.push(lt=>{A(c,lt,0,1560,1,.9);A(h,lt,.35,40,1);A(it,lt,.6,30,1);A(b0,lt,.9,50,.9);
+  const tp=lt-4.6;b0.style.opacity=lt<.9?0:tp>0?0:b0.style.opacity;
+  if(lt>=.9&&tp<0.15&&tp>0)b0.style.transform='scale(.94)';
+  b1.style.opacity=tp>0?1:0;b1.style.transform=`scale(${tp>0?.9+.1*sp(tp/.5):.9})`;
+  const rp=clamp(tp/.7);rip.style.opacity=tp>0?(1-rp)*.9:0;rip.style.transform=`translate3d(0,0,0) scale(${.3+rp*2.6})`;
+  A(cm,lt,6,40,.95)});}
+S.forEach((f,i)=>{});
+const shots=[...stage.querySelectorAll('.shot')].reverse();
+const CAPS=[[0,'Buy. Download. <b>Done.</b>'],[3,'No support. No community. <b>No path.</b>'],
+[8,'A <b>skill-first</b> platform is different'],[12,'Path. Feedback. <b>Accountability.</b>'],
+[16,'Six layers. One <b>missing</b>.'],[24,'The <b>legitimacy</b> check'],[32,'A store sells <b>files</b>'],[35,'An ecosystem <b>builds</b> you'],
+[40,'Know the <b>difference</b>'],[44.6,'Comment <b>INSIDE</b>']];
+let lastCap=-1;
+window.renderAtTime=function(t){t=clamp(t,0,47.999);
+ const i=Math.floor(t/8),lt=t-i*8;
+ shots.forEach((s,k)=>{const on=k==i;s.style.visibility=on?'visible':'hidden';s.style.opacity=on?(lt>7.75?(8-lt)*4:1):0});
+ S[i](lt);
+ let c=0;CAPS.forEach((x,k)=>{if(t>=x[0])c=k});
+ if(c!=lastCap){cap.innerHTML=CAPS[c][1];lastCap=c}
+ cap.style.opacity=1};
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='50% 50%';stage.style.left='50%';stage.style.top='50%'}
 addEventListener('resize',fit);fit();
-const R=/[?&]render/.test(location.search);
-if(R)renderAtTime(0);
-else{playing=true;t0=performance.now();requestAnimationFrame(frame);
- addEventListener('pointerdown',()=>{if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{once:true})}
+// Playback + external SFX track (sfx.wav) synced to timeline
+const au=new Audio('sfx.wav');au.preload='auto';
+let t0=null,playing=false;
+function start(){t0=performance.now();playing=true;au.currentTime=0;au.play().catch(()=>{})}
+addEventListener('pointerdown',()=>{if(!playing)start()});
+function loop(now){let t=0;if(playing){t=((now-t0)/1000)%48;
+ if(t<.05&&au.currentTime>1)au.currentTime=0;
+ if(!au.paused&&Math.abs(au.currentTime-t)>.15)au.currentTime=t}
+ renderAtTime(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 </script></body></html>
