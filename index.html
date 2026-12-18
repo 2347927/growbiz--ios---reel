@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>What Skill-Building Actually Looks Like — Digital.amna </title>
+<title>What Skill-Building Actually Looks Like — Digital.amna</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -45,6 +45,7 @@
     width: 100%;
     height: 100%;
     opacity: 0.04;
+    background-repeat: repeat;
     pointer-events: none;
     z-index: 50;
   }
@@ -140,16 +141,11 @@
 <body>
 <div class="viewport" id="viewport">
   <div id="stage-scaler">
-    <svg class="noise-layer" aria-hidden="true">
-      <filter id="paper-noise">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
-      </filter>
-      <rect width="100%" height="100%" filter="url(#paper-noise)"/>
-    </svg>
+    <div id="noise-layer" class="noise-layer" aria-hidden="true"></div>
     
     <div class="top-edge"><div id="top-progress"></div></div>
     <div class="handle-pill-wrap">
-      <div class="handle-pill"><span class="handle-dot"></span><span>Digital.amna </span></div>
+      <div class="handle-pill"><span class="handle-dot"></span><span>Digital.amna</span></div>
     </div>
 
     <!-- SHOT 1: THE MYTH -->
@@ -379,9 +375,9 @@
 <script>
 (function() {
   const TOTAL = 48;
-  const FEEL = "velvet-editorial";
-  const PROFILE = "ios-glass";
-  const VOLUME = 0.98;
+  const FEEL = "ios-spring";
+  const PROFILE = "paper-warm";
+  const VOLUME = 0.72;
   const THEME = {"id":"obsidian-ink","name":"Obsidian Ink","tagline":"Matte charcoal canvas, ivory ink, illuminated sage","isDark":true,"canvasBg":"#121311","cardBg":"#1C1D1A","cardBorder":"#2E302B","accent":"#2D7A52","accentText":"#F7F3EC","sage":"#6FA287","rust":"#D96B48","rustBorder":"rgba(217, 107, 72, 0.55)","textPrimary":"#F4EFE6","textSecondary":"#A39C90","captionBg":"#F4EFE6","captionText":"#121311","captionHighlight":"#1F5E3D","progressTrack":"#2E302B","noiseOpacity":0.04,"cardRadius":28,"doubleFrame":false};
   const MYTH = [{"text":"Two weeks to income","angle":-2.8,"xOffset":-18,"yOffset":0,"delay":0.36},{"text":"Passive while I sleep","angle":2.3,"xOffset":24,"yOffset":0,"delay":0.72},{"text":"Laptop lifestyle","angle":-1.9,"xOffset":-12,"yOffset":0,"delay":1.08},{"text":"Work 1 hour a day","angle":3.1,"xOffset":16,"yOffset":0,"delay":1.44},{"text":"Guaranteed results","angle":-2.1,"xOffset":-6,"yOffset":0,"delay":1.8}];
   const LOOP = [{"text":"You learn a real skill","delay":8.85,"isOpen":false},{"text":"You build something small","delay":9.85,"isOpen":false},{"text":"You show it to real people","delay":10.85,"isOpen":false},{"text":"You fix what's broken","delay":11.85,"isOpen":false},{"text":"???","delay":13.2,"isOpen":true}];
@@ -423,17 +419,39 @@
     return { active: op > 0.005, op, y, sc };
   }
 
+  // Pre-bake static 128x128 paper grain once (10x faster than live feTurbulence on headless CI)
+  (function bakeNoiseTile() {
+    const c = document.createElement("canvas");
+    c.width = 128; c.height = 128;
+    const x = c.getContext("2d");
+    if (!x) return;
+    const img = x.createImageData(128, 128);
+    let seed = 1337;
+    for (let i = 0; i < img.data.length; i += 4) {
+      seed = (seed * 16807) % 2147483647;
+      const v = seed % 255;
+      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    document.getElementById("noise-layer").style.backgroundImage = "url(" + c.toDataURL("image/png") + ")";
+  })();
+
   function fitStage() {
     const scaler = document.getElementById("stage-scaler");
     const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
-    scaler.style.transform = "scale(" + s + ")";
+    scaler.style.transform = Math.abs(s - 1) < 0.001 ? "none" : "scale(" + s + ")";
   }
   window.addEventListener("resize", fitStage);
   fitStage();
 
   const $ = (id) => document.getElementById(id);
+  const isHeadless = Boolean(navigator.webdriver) || window.location.search.indexOf("headless") !== -1;
+  let playing = !isHeadless, curT = 0, lastPerf = performance.now();
+  if (isHeadless) {
+    $("preview-controls").style.display = "none";
+  }
 
-  window.renderAtTime = function(timeVal) {
+  function renderFrame(timeVal) {
     const t = Math.max(0, Math.min(TOTAL, Number(timeVal) || 0));
     $("top-progress").style.transform = "scaleX(" + (t / TOTAL) + ")";
 
@@ -443,7 +461,14 @@
     for (const [id, a, b] of shots) {
       const v = shotVis(t, a, b);
       const el = $("shot-" + id);
-      el.style.visibility = v.active ? "visible" : "hidden";
+      if (!v.active) {
+        if (el.style.visibility !== "hidden") {
+          el.style.visibility = "hidden";
+          el.style.opacity = "0";
+        }
+        continue;
+      }
+      el.style.visibility = "visible";
       el.style.opacity = String(v.op);
       el.style.transform = "translate3d(0," + v.y + "px,0) scale(" + v.sc + ")";
     }
@@ -562,6 +587,15 @@
     $("cap-a").textContent = cue.after;
     $("caption-pill").style.opacity = String(capOp);
     $("caption-pill").style.transform = "translate3d(0," + capY + "px,0)";
+  }
+
+  window.renderAtTime = function(timeVal) {
+    playing = false;
+    const ctrls = $("preview-controls");
+    if (ctrls && ctrls.style.display !== "none") {
+      ctrls.style.display = "none";
+    }
+    renderFrame(timeVal);
   };
 
   // Web Audio API iOS SFX
@@ -627,22 +661,23 @@
     }
   }
 
-  let playing = true, curT = 0, lastPerf = performance.now();
   function loop(now) {
     const dt = Math.min(0.05, (now - lastPerf) / 1000);
     lastPerf = now;
     if (playing) {
       curT += dt;
       if (curT >= TOTAL) { curT = 0; lastIdx = -1; }
-      window.renderAtTime(curT);
+      renderFrame(curT);
       for (let i = lastIdx + 1; i < SFX.length; i++) {
         if (SFX[i].time <= curT) { lastIdx = i; playSfx(SFX[i]); } else break;
       }
+      requestAnimationFrame(loop);
     }
+  }
+  renderFrame(0);
+  if (playing) {
     requestAnimationFrame(loop);
   }
-  window.renderAtTime(0);
-  requestAnimationFrame(loop);
 
   window.addEventListener("pointerdown", initAudio, { once: true });
   $("btn-sound").onclick = initAudio;
@@ -650,12 +685,16 @@
     initAudio();
     playing = !playing;
     this.textContent = playing ? "Pause" : "Play";
+    if (playing) { lastPerf = performance.now(); requestAnimationFrame(loop); }
   };
   $("btn-restart").onclick = function() {
     initAudio();
-    curT = 0; lastIdx = -1; playing = true;
+    curT = 0; lastIdx = -1;
+    const wasStopped = !playing;
+    playing = true;
     $("btn-play").textContent = "Pause";
-    window.renderAtTime(0);
+    renderFrame(0);
+    if (wasStopped) { lastPerf = performance.now(); requestAnimationFrame(loop); }
   };
 })();
 </script>
