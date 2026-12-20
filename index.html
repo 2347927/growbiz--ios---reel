@@ -1,702 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>What Skill-Building Actually Looks Like — Digital.amna</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Smart People Stay Broke — Digital.Amna</title>
+<meta name="claude:search" content="A 48-second vertical motion-graphics reel in light iOS style about why smart people stay broke. Six animated shots with captions, a fear-score odometer and a Follow button, with built-in iOS-style sound effects loaded from sound.js.">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%;
-    height: 100%;
-    background: #141413;
-    overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .viewport {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  #stage-scaler {
-    width: 1080px;
-    height: 1920px;
-    transform-origin: center center;
-    position: relative;
-    overflow: hidden;
-    background: #121311;
-    color: #F4EFE6;
-  }
-  .serif {
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic;
-  }
-  .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-variant-numeric: tabular-nums;
-  }
-  .noise-layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.04;
-    background-repeat: repeat;
-    pointer-events: none;
-    z-index: 50;
-  }
-  .top-edge {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 6px;
-    background: #2E302B;
-    z-index: 40;
-  }
-  #top-progress {
-    width: 100%;
-    height: 100%;
-    background: #2D7A52;
-    transform-origin: left center;
-    transform: scaleX(0);
-    will-change: transform;
-  }
-  .handle-pill-wrap {
-    position: absolute;
-    top: 84px;
-    left: 0; right: 0;
-    display: flex;
-    justify-content: center;
-    z-index: 35;
-  }
-  .handle-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 32px;
-    background: #1C1D1A;
-    border: 1px solid #2E302B;
-    border-radius: 9999px;
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .handle-dot {
-    width: 14px; height: 14px;
-    border-radius: 9999px;
-    background: #2D7A52;
-  }
-  .shot {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
-    opacity: 0;
-    will-change: transform, opacity;
-    z-index: 10;
-  }
-  .caption-wrap {
-    position: absolute;
-    bottom: 180px;
-    left: 48px; right: 48px;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-    z-index: 38;
-  }
-  #caption-pill {
-    background: #F4EFE6;
-    color: #121311;
-    padding: 20px 40px;
-    border-radius: 9999px;
-    font-size: 34px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    white-space: nowrap;
-    will-change: transform, opacity;
-  }
-  #caption-hi { color: #1F5E3D; font-weight: 700; }
-  .preview-controls {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    display: flex;
-    gap: 8px;
-    z-index: 100;
-  }
-  .ctrl-btn {
-    background: rgba(26,26,26,0.85);
-    color: #FFFDF8;
-    border: 1px solid rgba(255,255,255,0.18);
-    padding: 8px 14px;
-    border-radius: 9999px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+:root{--bg:#F2F2F7;--card:#FFFFFF;--card2:#E9E9EF;--line:rgba(0,0,0,.08);--indigo:#0A84FF;--amber:#30D158;--coral:#FF3B30;--tx:#1C1C1E;--tx2:#6C6C70}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:-apple-system,"SF Pro Display",Inter,"Helvetica Neue",system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden;transform-origin:0 0;color:var(--tx)}
+.shot{position:absolute;inset:0;visibility:hidden;opacity:0}
+.e{position:absolute;opacity:0;will-change:transform,opacity;box-sizing:border-box}
+.full{left:0;width:1080px;text-align:center}
+.h1{font-size:112px;font-weight:800;line-height:1.08;letter-spacing:-3px}
+.card{left:110px;width:860px;height:120px;background:var(--card);border:1px solid var(--line);border-radius:36px;display:flex;align-items:center;padding:0 44px;font-size:44px;font-weight:600}
+.card i{width:20px;height:20px;border-radius:50%;background:var(--indigo);margin-right:28px;flex:none}
+.card.bad{color:var(--coral);border-color:rgba(255,59,48,.35)}.card.bad i{background:var(--coral)}
+.sheet{left:90px;width:900px;background:var(--card);border:1px solid var(--line);border-radius:56px}
+.ttl{font-size:84px;font-weight:800;letter-spacing:-2px}
+.row{left:150px;width:780px;height:150px;background:var(--card2);border-radius:40px;display:flex;align-items:center;padding:0 40px;font-size:40px;font-weight:600}
+.row b{width:56px;height:56px;border-radius:50%;background:rgba(48,209,88,.16);color:var(--amber);display:flex;align-items:center;justify-content:center;margin-right:28px;font-size:30px;flex:none}
+.tile{width:430px;height:230px;background:var(--card);border:1px solid var(--line);border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;text-align:center}
+.tile.x{color:var(--amber);border:2px solid rgba(48,209,88,.5);font-size:46px}
+.lbl{font-size:60px;font-weight:600;color:var(--tx2)}
+.pct{font-size:340px;font-weight:800;letter-spacing:-10px;line-height:1;font-variant-numeric:tabular-nums}
+.track{left:140px;width:800px;height:28px;border-radius:14px;background:var(--card2);overflow:hidden}
+#fill{width:100%;height:100%;border-radius:14px;background:var(--indigo);transform-origin:0 50%;transform:scale3d(0,1,1);will-change:transform}
+.badge{left:300px;width:480px;height:120px;border-radius:60px;background:rgba(48,209,88,.14);border:2px solid rgba(48,209,88,.5);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700}
+.k{font-size:118px;font-weight:800;letter-spacing:-3px;line-height:1.05}
+.cta{left:90px;width:900px;height:560px;background:var(--card);border:1px solid var(--line);border-radius:56px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:84px;font-weight:800;letter-spacing:-2px;line-height:1.1}
+.btn{left:340px;width:400px;height:130px;border-radius:65px;background:var(--indigo);overflow:hidden;font-size:54px;font-weight:700;color:#fff}
+.btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.b2{background:var(--amber);color:#fff;opacity:0}
+.ripple{position:absolute;left:340px;top:1130px;width:400px;height:130px;border-radius:65px;border:5px solid var(--indigo);opacity:0;will-change:transform,opacity;box-sizing:border-box}
+.capw{bottom:180px;left:0;width:1080px;text-align:center}
+.cap{display:inline-block;white-space:nowrap;font-size:40px;font-weight:600;padding:28px 46px;border-radius:70px;background:rgba(255,255,255,.96);border:1px solid var(--line)}
+.cap b{color:var(--indigo);font-weight:800}
+#top{position:absolute;top:90px;left:0;width:1080px;text-align:center}
+#top div{display:inline-flex;align-items:center;gap:18px;padding:20px 38px;border-radius:60px;background:rgba(255,255,255,.96);border:1px solid var(--line);font-size:34px;font-weight:700}
+#top i{width:16px;height:16px;border-radius:50%;background:var(--indigo)}
+@media (prefers-reduced-motion:reduce){.e{transition:none}}
 </style>
 </head>
 <body>
-<div class="viewport" id="viewport">
-  <div id="stage-scaler">
-    <div id="noise-layer" class="noise-layer" aria-hidden="true"></div>
-    
-    <div class="top-edge"><div id="top-progress"></div></div>
-    <div class="handle-pill-wrap">
-      <div class="handle-pill"><span class="handle-dot"></span><span>Digital.amna</span></div>
-    </div>
-
-    <!-- SHOT 1: THE MYTH -->
-    <section id="shot-1" class="shot" style="display:flex;flex-direction:column;align-items:center;padding:230px 80px 0;">
-      <div id="s1-head" style="text-align:center;margin-bottom:64px;will-change:transform,opacity;">
-        <div style="font-size:24px;font-weight:700;letter-spacing:0.18em;color:#D96B48;margin-bottom:18px;">THE MYTH</div>
-        <h1 style="font-size:88px;line-height:1.02;font-weight:800;letter-spacing:-0.035em;">Overnight Success?</h1>
-        <div class="serif" style="font-size:58px;color:#A39C90;margin-top:14px;">it never was</div>
-      </div>
-      <div style="width:100%;max-width:840px;display:flex;flex-direction:column;gap:24px;">
-        
-        <div id="s1-card-0" style="background:#1C1D1A;border:1.5px solid rgba(217, 107, 72, 0.55);border-radius:28px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;will-change:transform,opacity;">
-          <div style="display:flex;align-items:center;gap:24px;">
-            <span style="width:44px;height:44px;border-radius:14px;background:rgba(194,91,58,0.12);color:#D96B48;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;">×</span>
-            <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;">Two weeks to income</span>
-          </div>
-          <span class="mono" style="font-size:22px;color:#D96B48;opacity:0.75;">01</span>
-        </div>
-        <div id="s1-card-1" style="background:#1C1D1A;border:1.5px solid rgba(217, 107, 72, 0.55);border-radius:28px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;will-change:transform,opacity;">
-          <div style="display:flex;align-items:center;gap:24px;">
-            <span style="width:44px;height:44px;border-radius:14px;background:rgba(194,91,58,0.12);color:#D96B48;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;">×</span>
-            <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;">Passive while I sleep</span>
-          </div>
-          <span class="mono" style="font-size:22px;color:#D96B48;opacity:0.75;">02</span>
-        </div>
-        <div id="s1-card-2" style="background:#1C1D1A;border:1.5px solid rgba(217, 107, 72, 0.55);border-radius:28px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;will-change:transform,opacity;">
-          <div style="display:flex;align-items:center;gap:24px;">
-            <span style="width:44px;height:44px;border-radius:14px;background:rgba(194,91,58,0.12);color:#D96B48;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;">×</span>
-            <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;">Laptop lifestyle</span>
-          </div>
-          <span class="mono" style="font-size:22px;color:#D96B48;opacity:0.75;">03</span>
-        </div>
-        <div id="s1-card-3" style="background:#1C1D1A;border:1.5px solid rgba(217, 107, 72, 0.55);border-radius:28px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;will-change:transform,opacity;">
-          <div style="display:flex;align-items:center;gap:24px;">
-            <span style="width:44px;height:44px;border-radius:14px;background:rgba(194,91,58,0.12);color:#D96B48;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;">×</span>
-            <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;">Work 1 hour a day</span>
-          </div>
-          <span class="mono" style="font-size:22px;color:#D96B48;opacity:0.75;">04</span>
-        </div>
-        <div id="s1-card-4" style="background:#1C1D1A;border:1.5px solid rgba(217, 107, 72, 0.55);border-radius:28px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;will-change:transform,opacity;">
-          <div style="display:flex;align-items:center;gap:24px;">
-            <span style="width:44px;height:44px;border-radius:14px;background:rgba(194,91,58,0.12);color:#D96B48;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;">×</span>
-            <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;">Guaranteed results</span>
-          </div>
-          <span class="mono" style="font-size:22px;color:#D96B48;opacity:0.75;">05</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOT 2: THE LOOP -->
-    <section id="shot-2" class="shot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:210px 76px 280px;">
-      <div id="s2-sheet" style="width:100%;max-width:900px;background:#1C1D1A;border:1px solid #2E302B;border-radius:36px;padding:64px 56px;will-change:transform,opacity;">
-        <div style="width:84px;height:8px;border-radius:9999px;background:#2E302B;margin:0 auto 44px;"></div>
-        <div style="margin-bottom:52px;">
-          <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:#2D7A52;margin-bottom:14px;">02 · THE SYSTEM</div>
-          <h2 style="font-size:74px;line-height:1.05;font-weight:800;letter-spacing:-0.03em;">The Whole Model</h2>
-          <div class="serif" style="font-size:44px;color:#A39C90;margin-top:10px;">not a shortcut — a loop</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:22px;">
-          
-          <div id="s2-row-0" style="display:flex;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:22px;background:transparent;border:1px solid #2E302B;will-change:transform,opacity;">
-            <div style="display:flex;align-items:center;gap:26px;">
-              <div id="s2-badge-0" style="width:54px;height:54px;border-radius:9999px;background:#2D7A52;border:none;color:#F7F3EC;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;will-change:transform;">✓</div>
-              <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;color:#F4EFE6;">You learn a real skill</span>
-            </div>
-            <span class="mono" style="font-size:22px;color:#A39C90;">01</span>
-          </div>
-          <div id="s2-row-1" style="display:flex;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:22px;background:transparent;border:1px solid #2E302B;will-change:transform,opacity;">
-            <div style="display:flex;align-items:center;gap:26px;">
-              <div id="s2-badge-1" style="width:54px;height:54px;border-radius:9999px;background:#2D7A52;border:none;color:#F7F3EC;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;will-change:transform;">✓</div>
-              <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;color:#F4EFE6;">You build something small</span>
-            </div>
-            <span class="mono" style="font-size:22px;color:#A39C90;">02</span>
-          </div>
-          <div id="s2-row-2" style="display:flex;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:22px;background:transparent;border:1px solid #2E302B;will-change:transform,opacity;">
-            <div style="display:flex;align-items:center;gap:26px;">
-              <div id="s2-badge-2" style="width:54px;height:54px;border-radius:9999px;background:#2D7A52;border:none;color:#F7F3EC;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;will-change:transform;">✓</div>
-              <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;color:#F4EFE6;">You show it to real people</span>
-            </div>
-            <span class="mono" style="font-size:22px;color:#A39C90;">03</span>
-          </div>
-          <div id="s2-row-3" style="display:flex;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:22px;background:transparent;border:1px solid #2E302B;will-change:transform,opacity;">
-            <div style="display:flex;align-items:center;gap:26px;">
-              <div id="s2-badge-3" style="width:54px;height:54px;border-radius:9999px;background:#2D7A52;border:none;color:#F7F3EC;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;will-change:transform;">✓</div>
-              <span style="font-size:38px;font-weight:600;letter-spacing:-0.02em;color:#F4EFE6;">You fix what's broken</span>
-            </div>
-            <span class="mono" style="font-size:22px;color:#A39C90;">04</span>
-          </div>
-          <div id="s2-row-4" style="display:flex;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:22px;background:#121311;border:1px dashed #2D7A52;will-change:transform,opacity;">
-            <div style="display:flex;align-items:center;gap:26px;">
-              <div id="s2-badge-4" style="width:54px;height:54px;border-radius:9999px;background:#1C1D1A;border:2px solid #2D7A52;color:#2D7A52;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;will-change:transform;">?</div>
-              <span style="font-size:38px;font-weight:700;letter-spacing:-0.02em;color:#2D7A52;">???</span>
-            </div>
-            <span class="mono" style="font-size:22px;color:#A39C90;">REPEAT</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOT 3: THE TIMELINE -->
-    <section id="shot-3" class="shot" style="display:flex;flex-direction:column;justify-content:center;padding:210px 76px 280px;">
-      <div id="s3-head" style="text-align:center;margin-bottom:68px;will-change:transform,opacity;">
-        <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:#2D7A52;margin-bottom:14px;">03 · THE TIMELINE</div>
-        <h2 style="font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-0.03em;">The Actual Pace</h2>
-        <div class="serif" style="font-size:46px;color:#A39C90;margin-top:10px;">compound, not instant</div>
-      </div>
-      <div style="width:100%;max-width:900px;margin:0 auto 56px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:16px;font-size:24px;font-weight:600;color:#A39C90;">
-          <span>Zero Output</span>
-          <span id="s3-pct" class="mono" style="color:#2D7A52;">0%</span>
-        </div>
-        <div style="width:100%;height:18px;border-radius:9999px;background:#2E302B;overflow:hidden;">
-          <div id="s3-bar" style="width:100%;height:100%;border-radius:9999px;background:#2D7A52;transform-origin:left center;transform:scaleX(0);will-change:transform;"></div>
-        </div>
-      </div>
-      <div style="width:100%;max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
-        
-        <div id="s3-tile-0" style="position:relative;border-radius:28px;background:#1C1D1A;border:1.5px solid #2E302B;padding:42px 36px;overflow:hidden;will-change:transform;">
-          <div id="s3-fill-0" style="position:absolute;inset:0;background:#2D7A52;opacity:0;will-change:opacity;"></div>
-          <div style="position:relative;z-index:2;">
-            <div id="s3-step-0" class="mono" style="font-size:20px;font-weight:600;letter-spacing:0.08em;color:#A39C90;margin-bottom:10px;">STEP 01</div>
-            <div id="s3-lbl-0" style="font-size:48px;font-weight:800;letter-spacing:-0.025em;color:#F4EFE6;">Day 1</div>
-            <div id="s3-sub-0" style="font-size:26px;margin-top:6px;color:#A39C90;">First rep</div>
-          </div>
-        </div>
-        <div id="s3-tile-1" style="position:relative;border-radius:28px;background:#1C1D1A;border:1.5px solid #2E302B;padding:42px 36px;overflow:hidden;will-change:transform;">
-          <div id="s3-fill-1" style="position:absolute;inset:0;background:#2D7A52;opacity:0;will-change:opacity;"></div>
-          <div style="position:relative;z-index:2;">
-            <div id="s3-step-1" class="mono" style="font-size:20px;font-weight:600;letter-spacing:0.08em;color:#A39C90;margin-bottom:10px;">STEP 02</div>
-            <div id="s3-lbl-1" style="font-size:48px;font-weight:800;letter-spacing:-0.025em;color:#F4EFE6;">Day 30</div>
-            <div id="s3-sub-1" style="font-size:26px;margin-top:6px;color:#A39C90;">Pattern clicks</div>
-          </div>
-        </div>
-        <div id="s3-tile-2" style="position:relative;border-radius:28px;background:#1C1D1A;border:1.5px solid #2E302B;padding:42px 36px;overflow:hidden;will-change:transform;">
-          <div id="s3-fill-2" style="position:absolute;inset:0;background:#2D7A52;opacity:0;will-change:opacity;"></div>
-          <div style="position:relative;z-index:2;">
-            <div id="s3-step-2" class="mono" style="font-size:20px;font-weight:600;letter-spacing:0.08em;color:#A39C90;margin-bottom:10px;">STEP 03</div>
-            <div id="s3-lbl-2" style="font-size:48px;font-weight:800;letter-spacing:-0.025em;color:#F4EFE6;">Day 60</div>
-            <div id="s3-sub-2" style="font-size:26px;margin-top:6px;color:#A39C90;">First artifact</div>
-          </div>
-        </div>
-        <div id="s3-tile-3" style="position:relative;border-radius:28px;background:#1C1D1A;border:1.5px solid #2E302B;padding:42px 36px;overflow:hidden;will-change:transform;">
-          <div id="s3-fill-3" style="position:absolute;inset:0;background:#2D7A52;opacity:0;will-change:opacity;"></div>
-          <div style="position:relative;z-index:2;">
-            <div id="s3-step-3" class="mono" style="font-size:20px;font-weight:600;letter-spacing:0.08em;color:#A39C90;margin-bottom:10px;">STEP 04</div>
-            <div id="s3-lbl-3" style="font-size:48px;font-weight:800;letter-spacing:-0.025em;color:#F4EFE6;">Day 90</div>
-            <div id="s3-sub-3" style="font-size:26px;margin-top:6px;color:#A39C90;">Real feedback</div>
-          </div>
-        </div>
-        <div id="s3-tile-4" style="position:relative;border-radius:28px;background:#1C1D1A;border:1.5px solid #2E302B;padding:42px 36px;overflow:hidden;will-change:transform;">
-          <div id="s3-fill-4" style="position:absolute;inset:0;background:#2D7A52;opacity:0;will-change:opacity;"></div>
-          <div style="position:relative;z-index:2;">
-            <div id="s3-step-4" class="mono" style="font-size:20px;font-weight:600;letter-spacing:0.08em;color:#A39C90;margin-bottom:10px;">STEP 05</div>
-            <div id="s3-lbl-4" style="font-size:48px;font-weight:800;letter-spacing:-0.025em;color:#F4EFE6;">Month 6</div>
-            <div id="s3-sub-4" style="font-size:26px;margin-top:6px;color:#A39C90;">Compound edge</div>
-          </div>
-        </div>
-        <div id="s3-tile-5" style="position:relative;border-radius:28px;background:#1C1D1A;border:1.5px solid #2E302B;padding:42px 36px;overflow:hidden;will-change:transform;">
-          
-          <div style="position:relative;z-index:2;">
-            <div id="s3-step-5" class="mono" style="font-size:20px;font-weight:600;letter-spacing:0.08em;color:#A39C90;margin-bottom:10px;">STEP 06</div>
-            <div id="s3-lbl-5" style="font-size:48px;font-weight:800;letter-spacing:-0.025em;color:#F4EFE6;">???</div>
-            <div id="s3-sub-5" style="font-size:26px;margin-top:6px;color:#A39C90;">The missing piece</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOT 4: HONEST SCORE -->
-    <section id="shot-4" class="shot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:200px 76px 280px;">
-      <div id="s4-card" style="width:100%;max-width:860px;background:#1C1D1A;border:1px solid #2E302B;border-radius:40px;padding:88px 64px;text-align:center;will-change:transform;">
-        <div style="font-size:24px;font-weight:700;letter-spacing:0.14em;color:#A39C90;margin-bottom:28px;">REALISTIC TIMELINE</div>
-        <div id="s4-odo" class="mono" style="font-size:216px;line-height:0.95;font-weight:800;letter-spacing:-0.04em;color:#2D7A52;margin:12px 0 24px;">0%</div>
-        <div class="serif" style="font-size:44px;color:#A39C90;margin-bottom:56px;">to first real signal</div>
-        <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
-          <div id="s4-ring" style="position:absolute;inset:-12px;border-radius:9999px;border:3px solid #6FA287;opacity:0;will-change:transform,opacity;"></div>
-          <div id="s4-badge" style="display:inline-flex;align-items:center;gap:18px;padding:24px 48px;border-radius:9999px;background:#6FA287;color:#FFFDF8;font-size:42px;font-weight:700;letter-spacing:-0.02em;opacity:0;will-change:transform,opacity;">
-            <span style="width:44px;height:44px;border-radius:9999px;background:rgba(255,253,248,0.22);display:inline-flex;align-items:center;justify-content:center;font-size:28px;">✓</span>
-            <span>60–90 Days</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOT 5: KINETIC STATEMENT -->
-    <section id="shot-5" class="shot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:200px 76px 280px;text-align:center;">
-      <div id="s5-l1" style="margin-bottom:38px;will-change:transform,opacity;">
-        <div style="font-size:106px;line-height:1.05;font-weight:800;letter-spacing:-0.035em;">There's A <span class="serif" style="font-weight:500;">Step</span></div>
-      </div>
-      <div id="s5-l2" style="background:#2D7A52;color:#F7F3EC;padding:32px 60px;border-radius:9999px;margin-bottom:52px;will-change:transform,opacity;">
-        <span style="font-size:76px;font-weight:800;letter-spacing:-0.03em;">Nobody Mentions.</span>
-      </div>
-      <div id="s5-sub" class="serif" style="font-size:42px;color:#A39C90;max-width:740px;line-height:1.35;will-change:transform,opacity;">
-        the quiet stretch where your reps outpace your results
-      </div>
-    </section>
-
-    <!-- SHOT 6: CTA -->
-    <section id="shot-6" class="shot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:200px 76px 280px;">
-      <div id="s6-card" style="width:100%;max-width:880px;background:#1C1D1A;border:1px solid #2E302B;border-radius:40px;padding:76px 64px;text-align:center;will-change:transform;">
-        <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:#2D7A52;margin-bottom:18px;">NEXT PART</div>
-        <h2 style="font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-0.03em;">See The Full Timeline.</h2>
-        <div class="serif" style="font-size:48px;color:#A39C90;margin-top:14px;margin-bottom:58px;">no hype, just steps</div>
-        <div style="position:relative;display:inline-flex;justify-content:center;align-items:center;margin-bottom:56px;">
-          <div id="s6-ripple" style="position:absolute;width:360px;height:110px;border-radius:9999px;border:4px solid #6FA287;opacity:0;pointer-events:none;will-change:transform,opacity;"></div>
-          <div id="s6-btn" style="min-width:360px;padding:30px 64px;border-radius:9999px;background:#2D7A52;color:#FFFDF8;font-size:40px;font-weight:700;letter-spacing:-0.02em;will-change:transform;">Follow</div>
-        </div>
-        <div id="s6-cta" style="padding-top:42px;border-top:1px solid #2E302B;will-change:transform,opacity;">
-          <div style="font-size:24px;font-weight:600;color:#A39C90;margin-bottom:14px;">Want the step-by-step breakdown?</div>
-          <div style="display:inline-block;padding:20px 44px;border-radius:20px;background:#121311;border:1.5px solid #2E302B;font-size:44px;font-weight:800;letter-spacing:-0.02em;">Comment START</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="caption-wrap">
-      <div id="caption-pill"><span id="cap-b"></span><span id="cap-h" style="color:#1F5E3D;font-weight:700;"></span><span id="cap-a"></span></div>
-    </div>
+<div id="stage">
+  <div id="top"><div><i></i>Digital.Amna</div></div>
   </div>
-</div>
-
-<div class="preview-controls" id="preview-controls">
-  <button class="ctrl-btn" id="btn-play">Pause</button>
-  <button class="ctrl-btn" id="btn-restart">Restart</button>
-  <button class="ctrl-btn" id="btn-sound">Enable SFX</button>
-</div>
-
+<script src="sound.js"></script>
+<script>window.IOSSound = window.IOSSound || { init(){}, ready(){ return false; }, tap(){}, swish(){}, chime(){} }; /* reel still plays silently if sound.js is missing */</script>
 <script>
-(function() {
-  const TOTAL = 48;
-  const FEEL = "ios-spring";
-  const PROFILE = "paper-warm";
-  const VOLUME = 0.72;
-  const THEME = {"id":"obsidian-ink","name":"Obsidian Ink","tagline":"Matte charcoal canvas, ivory ink, illuminated sage","isDark":true,"canvasBg":"#121311","cardBg":"#1C1D1A","cardBorder":"#2E302B","accent":"#2D7A52","accentText":"#F7F3EC","sage":"#6FA287","rust":"#D96B48","rustBorder":"rgba(217, 107, 72, 0.55)","textPrimary":"#F4EFE6","textSecondary":"#A39C90","captionBg":"#F4EFE6","captionText":"#121311","captionHighlight":"#1F5E3D","progressTrack":"#2E302B","noiseOpacity":0.04,"cardRadius":28,"doubleFrame":false};
-  const MYTH = [{"text":"Two weeks to income","angle":-2.8,"xOffset":-18,"yOffset":0,"delay":0.36},{"text":"Passive while I sleep","angle":2.3,"xOffset":24,"yOffset":0,"delay":0.72},{"text":"Laptop lifestyle","angle":-1.9,"xOffset":-12,"yOffset":0,"delay":1.08},{"text":"Work 1 hour a day","angle":3.1,"xOffset":16,"yOffset":0,"delay":1.44},{"text":"Guaranteed results","angle":-2.1,"xOffset":-6,"yOffset":0,"delay":1.8}];
-  const LOOP = [{"text":"You learn a real skill","delay":8.85,"isOpen":false},{"text":"You build something small","delay":9.85,"isOpen":false},{"text":"You show it to real people","delay":10.85,"isOpen":false},{"text":"You fix what's broken","delay":11.85,"isOpen":false},{"text":"???","delay":13.2,"isOpen":true}];
-  const TILES = [{"label":"Day 1","sub":"First rep","activateAt":16.6,"staysCream":false},{"label":"Day 30","sub":"Pattern clicks","activateAt":17.7,"staysCream":false},{"label":"Day 60","sub":"First artifact","activateAt":18.8,"staysCream":false},{"label":"Day 90","sub":"Real feedback","activateAt":19.9,"staysCream":false},{"label":"Month 6","sub":"Compound edge","activateAt":21,"staysCream":false},{"label":"???","sub":"The missing piece","activateAt":22.2,"staysCream":true}];
-  const CAPTIONS = [{"start":0,"end":4,"before":"Everyone sells the ","highlight":"overnight","after":" myth"},{"start":4,"end":8,"before":"Real progress never looks ","highlight":"effortless","after":""},{"start":8,"end":12,"before":"Every real skill runs on a ","highlight":"loop","after":""},{"start":12,"end":16,"before":"Learn, build, share, ","highlight":"repair","after":""},{"start":16,"end":20,"before":"Small reps compound across ","highlight":"weeks","after":""},{"start":20,"end":24,"before":"Not two weeks — think ","highlight":"months","after":""},{"start":24,"end":28,"before":"Give the craft an ","highlight":"honest","after":" window"},{"start":28,"end":32,"before":"Verified by real ","highlight":"output","after":""},{"start":32,"end":36,"before":"Right in the quiet ","highlight":"middle","after":""},{"start":36,"end":40,"before":"Is where most people ","highlight":"quit","after":""},{"start":40,"end":44,"before":"No hype, just the ","highlight":"steps","after":""},{"start":44,"end":48,"before":"Ready for the full ","highlight":"timeline?","after":""}];
-  const SFX = [{"id":"s1-swish","time":0.04,"type":"swish","label":"Shot 1 Enter"},{"id":"s1-card1","time":0.4,"type":"tap","pitchBoost":0,"label":"Myth Card 1"},{"id":"s1-card2","time":0.75,"type":"tap","pitchBoost":40,"label":"Myth Card 2"},{"id":"s1-card3","time":1.1,"type":"tap","pitchBoost":80,"label":"Myth Card 3"},{"id":"s1-card4","time":1.45,"type":"tap","pitchBoost":120,"label":"Myth Card 4"},{"id":"s1-card5","time":1.8,"type":"tap","pitchBoost":160,"label":"Myth Card 5"},{"id":"s2-swish","time":8.05,"type":"swish","label":"Shot 2 Sheet"},{"id":"s2-row1","time":8.85,"type":"check","pitchBoost":0,"label":"Check 1"},{"id":"s2-row2","time":9.85,"type":"check","pitchBoost":45,"label":"Check 2"},{"id":"s2-row3","time":10.85,"type":"check","pitchBoost":90,"label":"Check 3"},{"id":"s2-row4","time":11.85,"type":"check","pitchBoost":135,"label":"Check 4"},{"id":"s2-row5","time":13.2,"type":"detent","label":"Open Loop ???"},{"id":"s3-swish","time":16.05,"type":"swish","label":"Shot 3 Timeline"},{"id":"s3-tile1","time":16.6,"type":"tap","pitchBoost":0,"label":"Day 1"},{"id":"s3-tile2","time":17.7,"type":"tap","pitchBoost":55,"label":"Day 30"},{"id":"s3-tile3","time":18.8,"type":"tap","pitchBoost":110,"label":"Day 60"},{"id":"s3-tile4","time":19.9,"type":"tap","pitchBoost":165,"label":"Day 90"},{"id":"s3-tile5","time":21,"type":"tap","pitchBoost":220,"label":"Month 6"},{"id":"s3-tile6","time":22.2,"type":"detent","label":"Tile ???"},{"id":"s4-swish","time":24.05,"type":"swish","label":"Shot 4 Score"},{"id":"s4-tick1","time":25.1,"type":"detent","label":"Counter Tick 1"},{"id":"s4-tick2","time":26.2,"type":"detent","label":"Counter Tick 2"},{"id":"s4-tick3","time":27.3,"type":"detent","label":"Counter Tick 3"},{"id":"s4-verified","time":28.1,"type":"chime","label":"100% Verified Seal"},{"id":"s5-swish","time":32.05,"type":"swish","label":"Shot 5 Statement"},{"id":"s5-line1","time":32.3,"type":"tap","pitchBoost":30,"label":"Line 1"},{"id":"s5-line2","time":33.35,"type":"check","pitchBoost":80,"label":"Pill Reveal"},{"id":"s6-swish","time":40.05,"type":"swish","label":"Shot 6 CTA"},{"id":"s6-btn","time":41.4,"type":"tap","pitchBoost":20,"label":"Follow Card"},{"id":"s6-follow","time":42.65,"type":"ripple","label":"Following Tap"},{"id":"s6-chime","time":42.72,"type":"chime","label":"Following Chime"},{"id":"s6-comment","time":44.05,"type":"detent","label":"Comment Prompt"}];
+const DUR = 48, SH = [[0,8],[8,16],[16,24],[24,32],[32,40],[40,48]];
+const stage = document.getElementById('stage');
+const shots = SH.map(() => { const d = document.createElement('div'); d.className = 'shot'; stage.insertBefore(d, document.getElementById('go')); return d; });
+const els = [];
+function E(s, a, cls, css, html, d) {
+  const e = document.createElement('div');
+  e.className = 'e ' + cls; e.style.cssText = css; e.innerHTML = html || '';
+  e.dataset.a = a; e.dataset.d = d || .6;
+  shots[s].appendChild(e); els.push(e); return e;
+}
+const sounds = [];
+const snd = (t, k) => sounds.push([t, k]);
 
-  const clamp01 = (v) => Math.max(0, Math.min(1, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const easeOut = (t) => 1 - Math.pow(1 - clamp01(t), 3);
-  const easeInOut = (t) => {
-    const p = clamp01(t);
-    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-  };
-  function spring(t, start, dur) {
-    if (t <= start) return 0;
-    const p = (t - start) / dur;
-    if (p >= 1) return 1;
-    const d = FEEL === "ios-spring" ? 7.2 : 9.4;
-    const f = FEEL === "ios-spring" ? 13.5 : 10.5;
-    const raw = 1 - Math.exp(-d * p) * (Math.cos(f * p) + (d / f) * Math.sin(f * p));
-    const tail = p > 0.85 ? (p - 0.85) / 0.15 : 0;
-    return raw * (1 - tail) + tail;
-  }
-  function shotVis(t, start, end) {
-    if (t < start - 0.02 || t > end + 0.02) return { active: false, op: 0, y: 36, sc: 0.98 };
-    let op = 1, y = 0, sc = 1;
-    if (start > 0 && t < start + 0.32) {
-      const p = clamp01((t - start) / 0.32);
-      op = easeOut(p);
-      y = lerp(28, 0, op);
-    }
-    if (t > end - 0.35 && end < TOTAL) {
-      const p = easeInOut(clamp01((t - (end - 0.35)) / 0.35));
-      op = Math.min(op, 1 - p);
-      y = lerp(0, -18, p);
-      sc = lerp(1, 0.97, p);
-    }
-    return { active: op > 0.005, op, y, sc };
-  }
+/* ---- Shot 1 ---- */
+E(0, .2, 'full h1', 'top:300px', 'Smart People<br>Stay Broke.');
+['100 business ideas','Reads 3 books a week','Watches every podcast','Knows every strategy','Hasn’t started once'].forEach((t, i) => {
+  const a = .9 + i * .55;
+  E(0, a, 'card' + (i == 4 ? ' bad' : ''), `top:${700 + i * 160}px`, `<i></i>${t}`); snd(a, 'tap');
+});
+/* ---- Shot 2 ---- */
+E(1, 8.2, 'sheet', 'top:380px;height:900px', '', .7);
+E(1, 8.4, 'full ttl', 'top:450px', 'Because They Think.');
+['Thinking feels like progress','Planning feels like action','Ideas feel like results'].forEach((t, i) => {
+  const a = 9.4 + i * 1.1;
+  E(1, a, 'row', `top:${650 + i * 190}px`, `<b>✓</b>${t}`); snd(a, 'tap');
+});
+/* ---- Shot 3 ---- */
+['Idea','Plan','Research','More research','Still planning','??? (Execution)'].forEach((t, i) => {
+  const a = 17 + i * .9;
+  E(2, a, 'tile' + (i == 5 ? ' x' : ''), `left:${i % 2 ? 560 : 90}px;top:${420 + (i >> 1) * 260}px`, t); snd(a, 'tap');
+});
+/* ---- Shot 4 ---- */
+E(3, 24.2, 'full lbl', 'top:520px', 'Fear Score');
+E(3, 24.4, 'full pct', 'top:600px', '<span id="pct">0%</span>');
+E(3, 24.6, 'track', 'top:1100px', '<div id="fill"></div>');
+E(3, 29.6, 'badge', 'top:1250px', '✓ Perfectionist'); snd(29.6, 'chime'); snd(29, 'chime');
+/* ---- Shot 5 ---- */
+E(4, 32.3, 'full k', 'top:640px', 'Smart People<br>Don’t Fail.'); snd(32.3, 'tap');
+E(4, 35.2, 'full k', 'top:1000px;color:#0A84FF', 'They Just<br>Don’t Start.'); snd(35.2, 'tap');
+/* ---- Shot 6 ---- */
+E(5, 40.3, 'cta', 'top:480px', 'The One Action<br>That Breaks It.', .7); snd(40.4, 'tap');
+E(5, 41.5, 'btn', 'top:1130px', '<span class="b1">Follow</span><span class="b2" id="b2">✓ Following</span>');
+const rip = document.createElement('div'); rip.className = 'ripple'; shots[5].appendChild(rip);
+snd(44.5, 'chime');
 
-  // Pre-bake static 128x128 paper grain once (10x faster than live feTurbulence on headless CI)
-  (function bakeNoiseTile() {
-    const c = document.createElement("canvas");
-    c.width = 128; c.height = 128;
-    const x = c.getContext("2d");
-    if (!x) return;
-    const img = x.createImageData(128, 128);
-    let seed = 1337;
-    for (let i = 0; i < img.data.length; i += 4) {
-      seed = (seed * 16807) % 2147483647;
-      const v = seed % 255;
-      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
-    }
-    x.putImageData(img, 0, 0);
-    document.getElementById("noise-layer").style.backgroundImage = "url(" + c.toDataURL("image/png") + ")";
-  })();
+/* ---- Captions (one line, bottom pill, one indigo word) ---- */
+['Smart people stay broke. <b>Why?</b>',
+ 'Because thinking feels like <b>progress</b>. But why isn’t it?',
+ 'Because planning isn’t <b>action</b>. So why don’t they start?',
+ 'Because they’re afraid it won’t be <b>perfect</b>. So what breaks the fear?',
+ 'Smart people don’t <b>fail.</b> They just don’t start.',
+ 'What’s the one <b>action</b> that breaks it? Comment <b>SMART</b> — free checklist.'
+].forEach((h, i) => E(i, SH[i][0] + (i ? 1.2 : 3.4), 'capw', '', `<span class="cap">${h}</span>`, .5));
+SH.slice(1).forEach(s => snd(s[0], 'swish'));
 
-  function fitStage() {
-    const scaler = document.getElementById("stage-scaler");
-    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
-    scaler.style.transform = Math.abs(s - 1) < 0.001 ? "none" : "scale(" + s + ")";
-  }
-  window.addEventListener("resize", fitStage);
-  fitStage();
+/* fit captions to a single line inside the pill */
+document.querySelectorAll('.cap').forEach(c => { let f = 40; while (c.offsetWidth > 980 && f > 20) c.style.fontSize = (--f) + 'px'; });
 
-  const $ = (id) => document.getElementById(id);
-  const isHeadless = Boolean(navigator.webdriver) || window.location.search.indexOf("headless") !== -1;
-  let playing = !isHeadless, curT = 0, lastPerf = performance.now();
-  if (isHeadless) {
-    $("preview-controls").style.display = "none";
-  }
+/* ---- Deterministic renderer ---- */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const spring = x => x >= 1 ? 1 : x <= 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(10 * x);
+const pct = () => document.getElementById('pct'), fill = () => document.getElementById('fill'), b2 = () => document.getElementById('b2');
+const P = pct(), F = fill(), B2 = b2();
 
-  function renderFrame(timeVal) {
-    const t = Math.max(0, Math.min(TOTAL, Number(timeVal) || 0));
-    $("top-progress").style.transform = "scaleX(" + (t / TOTAL) + ")";
+window.renderAtTime = function (t) {
+  t = cl(t, 0, DUR);
+  shots.forEach((s, i) => {
+    const [a, b] = SH[i], on = t >= a && t < b;
+    s.style.visibility = on ? 'visible' : 'hidden';
+    s.style.opacity = on ? Math.min(i ? cl((t - a) / .25) : 1, cl((b - t) / .25)) : 0;
+  });
+  els.forEach(e => {
+    const x = (t - e.dataset.a) / e.dataset.d, p = spring(x);
+    e.style.opacity = cl(x * 4);
+    e.style.transform = `translate3d(0,${(1 - p) * 60}px,0) scale(${.92 + .08 * p})`;
+  });
+  const o = cl((t - 25) / 4), v = 1 - Math.pow(1 - o, 3);
+  P.textContent = Math.round(v * 100) + '%';
+  F.style.transform = `scale3d(${v},1,1)`;
+  const f = cl((t - 44.5) / .2);
+  B2.style.opacity = f;
+  const r = cl((t - 44.5) / .8);
+  rip.style.opacity = r > 0 && r < 1 ? .6 * (1 - r) : 0;
+  rip.style.transform = `translate3d(0,0,0) scale(${1 + r * .7})`;
+};
 
-    const shots = [
-      [1, 0, 8], [2, 8, 16], [3, 16, 24], [4, 24, 32], [5, 32, 40], [6, 40, 48]
-    ];
-    for (const [id, a, b] of shots) {
-      const v = shotVis(t, a, b);
-      const el = $("shot-" + id);
-      if (!v.active) {
-        if (el.style.visibility !== "hidden") {
-          el.style.visibility = "hidden";
-          el.style.opacity = "0";
-        }
-        continue;
-      }
-      el.style.visibility = "visible";
-      el.style.opacity = String(v.op);
-      el.style.transform = "translate3d(0," + v.y + "px,0) scale(" + v.sc + ")";
-    }
+/* ---- Fit to screen + preview loop ---- */
+function fit() {
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  stage.style.transform = `translate3d(${(innerWidth - 1080 * s) / 2}px,${(innerHeight - 1920 * s) / 2}px,0) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
 
-    // Shot 1
-    if (t <= 8.05) {
-      const hp = spring(t + 0.08, 0, 0.52);
-      $("s1-head").style.transform = "translate3d(0," + lerp(26, 0, hp) + "px,0)";
-      $("s1-head").style.opacity = String(clamp01(0.25 + hp * 0.75));
-      for (let i = 0; i < MYTH.length; i++) {
-        const c = MYTH[i];
-        const p = spring(t, c.delay, 0.54);
-        const act = t >= c.delay;
-        const fy = act ? Math.sin(t * 2.1 + i * 1.4) * 7 : 0;
-        const fx = act ? Math.cos(t * 1.5 + i * 0.9) * 4 : 0;
-        const el = $("s1-card-" + i);
-        el.style.opacity = String(clamp01((t - c.delay) / 0.14));
-        el.style.transform = "translate3d(" + (c.xOffset + fx) + "px," + (lerp(52, 0, p) + fy) + "px,0) rotate(" + c.angle + "deg) scale(" + lerp(0.84, 1, p) + ")";
-      }
-    }
-
-    // Shot 2
-    if (t >= 7.95 && t <= 16.05) {
-      const sp = spring(t, 8.08, 0.62);
-      $("s2-sheet").style.opacity = String(clamp01((t - 8.02) / 0.25));
-      $("s2-sheet").style.transform = "translate3d(0," + lerp(96, 0, sp) + "px,0) scale(" + lerp(0.96, 1, sp) + ")";
-      for (let i = 0; i < LOOP.length; i++) {
-        const r = LOOP[i];
-        const p = spring(t, r.delay, 0.52);
-        const pulse = r.isOpen && t >= 13.5 ? 1 + Math.sin((t - 13.5) * 4.5) * 0.025 : 1;
-        $("s2-row-" + i).style.opacity = String(clamp01((t - r.delay) / 0.16));
-        $("s2-row-" + i).style.transform = "translate3d(0," + lerp(28, 0, p) + "px,0) scale(" + pulse + ")";
-        $("s2-badge-" + i).style.transform = "scale(" + lerp(0.5, 1, p) + ")";
-      }
-    }
-
-    // Shot 3
-    if (t >= 15.95 && t <= 24.05) {
-      const hp = spring(t, 16.08, 0.52);
-      $("s3-head").style.opacity = String(clamp01((t - 16.02) / 0.25));
-      $("s3-head").style.transform = "translate3d(0," + lerp(24, 0, hp) + "px,0)";
-      const bf = easeInOut(clamp01((t - 16.5) / 5.7));
-      $("s3-bar").style.transform = "scaleX(" + bf + ")";
-      $("s3-pct").textContent = Math.round(bf * 100) + "%";
-      for (let i = 0; i < TILES.length; i++) {
-        const tile = TILES[i];
-        const p = spring(t, tile.activateAt, 0.45);
-        const act = t >= tile.activateAt;
-        $("s3-tile-" + i).style.transform = "scale(" + (act ? lerp(0.92, 1, p) : 0.96) + ")";
-        if (tile.staysCream) {
-          $("s3-tile-" + i).style.borderColor = act ? THEME.rust : THEME.cardBorder;
-          $("s3-step-" + i).style.color = act ? THEME.rust : THEME.textSecondary;
-        } else {
-          const g = act ? clamp01(p) : 0;
-          $("s3-fill-" + i).style.opacity = String(g);
-          $("s3-step-" + i).style.color = g > 0.5 ? "rgba(255,253,248,0.75)" : THEME.textSecondary;
-          $("s3-lbl-" + i).style.color = g > 0.5 ? THEME.accentText : THEME.textPrimary;
-          $("s3-sub-" + i).style.color = g > 0.5 ? "rgba(255,253,248,0.85)" : THEME.textSecondary;
-        }
-      }
-    }
-
-    // Shot 4
-    if (t >= 23.95 && t <= 32.05) {
-      const cp = spring(t, 24.08, 0.56);
-      $("s4-card").style.transform = "translate3d(0," + lerp(40, 0, cp) + "px,0) scale(" + lerp(0.94, 1, cp) + ")";
-      $("s4-odo").textContent = Math.round(easeOut(clamp01((t - 24.3) / 3.7)) * 100) + "%";
-      const va = t >= 28.08;
-      const vp = spring(t, 28.08, 0.58);
-      const rp = clamp01((t - 28.1) / 1.1);
-      $("s4-badge").style.opacity = va ? String(clamp01(vp)) : "0";
-      $("s4-badge").style.transform = "scale(" + (va ? lerp(0.65, 1, vp) : 0.65) + ")";
-      $("s4-ring").style.opacity = va ? String(lerp(0.65, 0, rp)) : "0";
-      $("s4-ring").style.transform = "scale(" + lerp(0.95, 1.38, rp) + ")";
-    }
-
-    // Shot 5
-    if (t >= 31.95 && t <= 40.05) {
-      const l1 = spring(t, 32.15, 0.62);
-      const l2 = spring(t, 33.25, 0.64);
-      const sub = easeOut(clamp01((t - 34.8) / 0.6));
-      $("s5-l1").style.opacity = String(clamp01((t - 32.1) / 0.25));
-      $("s5-l1").style.transform = "translate3d(0," + lerp(56, 0, l1) + "px,0) scale(" + lerp(0.94, 1, l1) + ")";
-      $("s5-l2").style.opacity = String(clamp01((t - 33.2) / 0.22));
-      $("s5-l2").style.transform = "translate3d(0," + lerp(52, 0, l2) + "px,0) scale(" + lerp(0.88, 1, l2) + ")";
-      $("s5-sub").style.opacity = String(sub);
-      $("s5-sub").style.transform = "translate3d(0," + lerp(20, 0, sub) + "px,0)";
-    }
-
-    // Shot 6
-    if (t >= 39.95) {
-      const cp = spring(t, 40.1, 0.62);
-      $("s6-card").style.transform = "translate3d(0," + lerp(68, 0, cp) + "px,0) scale(" + lerp(0.94, 1, cp) + ")";
-      const tapP = clamp01((t - 42.55) / 0.22);
-      const isF = t >= 42.68;
-      const ps = t >= 42.55 && t < 42.75 ? lerp(1, 0.94, Math.sin(tapP * Math.PI)) : isF ? lerp(0.95, 1, spring(t, 42.68, 0.36)) : 1;
-      $("s6-btn").style.background = isF ? THEME.sage : THEME.accent;
-      $("s6-btn").textContent = isF ? "✓ Following" : "Follow";
-      $("s6-btn").style.transform = "scale(" + ps + ")";
-      const rp = clamp01((t - 42.66) / 0.72);
-      $("s6-ripple").style.opacity = t >= 42.66 ? String(lerp(0.55, 0, rp)) : "0";
-      $("s6-ripple").style.transform = "scale(" + lerp(0.85, 1.55, rp) + ")";
-      const ctaP = spring(t, 43.95, 0.58);
-      $("s6-cta").style.opacity = String(clamp01((t - 43.92) / 0.24));
-      $("s6-cta").style.transform = "translate3d(0," + lerp(24, 0, ctaP) + "px,0)";
-    }
-
-    // Caption
-    const ct = Math.max(0, Math.min(TOTAL - 0.001, t));
-    const cue = CAPTIONS.find((c) => ct >= c.start && ct < c.end) || CAPTIONS[CAPTIONS.length - 1];
-    const loc = ct - cue.start;
-    const capOp = ct < 0.15 ? 1 : Math.min(easeOut(clamp01(loc / 0.22)), easeOut(clamp01((cue.end - cue.start - loc) / 0.18)));
-    const capY = ct < 0.15 ? 0 : lerp(10, 0, easeOut(clamp01(loc / 0.22)));
-    $("cap-b").textContent = cue.before;
-    $("cap-h").textContent = cue.highlight;
-    $("cap-a").textContent = cue.after;
-    $("caption-pill").style.opacity = String(capOp);
-    $("caption-pill").style.transform = "translate3d(0," + capY + "px,0)";
-  }
-
-  window.renderAtTime = function(timeVal) {
-    playing = false;
-    const ctrls = $("preview-controls");
-    if (ctrls && ctrls.style.display !== "none") {
-      ctrls.style.display = "none";
-    }
-    renderFrame(timeVal);
-  };
-
-  // Web Audio API iOS SFX
-  let ctx = null, masterIn = null, lastIdx = -1;
-  function initAudio() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = new AC();
-      const low = ctx.createBiquadFilter(); low.type = "lowshelf"; low.frequency.value = 220; low.gain.value = 2.5;
-      const high = ctx.createBiquadFilter(); high.type = "highshelf"; high.frequency.value = 4200; high.gain.value = -3.2;
-      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10;
-      low.connect(high); high.connect(comp); comp.connect(ctx.destination);
-      masterIn = low;
-    }
-    if (ctx.state === "suspended") ctx.resume();
-    $("btn-sound").textContent = "SFX On";
-  }
-  function playSfx(ev) {
-    if (!ctx || !masterIn || ctx.state !== "running") return;
-    const w = ctx.currentTime;
-    const mg = ctx.createGain(); mg.gain.value = VOLUME; mg.connect(masterIn);
-    if (ev.type === "tap" || ev.type === "detent") {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "triangle";
-      const f1 = (ev.type === "detent" ? 420 : (PROFILE === "ios-glass" ? 980 : 880)) + (ev.pitchBoost || 0);
-      const f2 = ev.type === "detent" ? 160 : 320;
-      o.frequency.setValueAtTime(f1, w);
-      o.frequency.exponentialRampToValueAtTime(f2, w + 0.042);
-      g.gain.setValueAtTime(0.0001, w);
-      g.gain.linearRampToValueAtTime(0.22, w + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, w + 0.045);
-      o.connect(g); g.connect(mg); o.start(w); o.stop(w + 0.05);
-    } else if (ev.type === "swish") {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(180, w);
-      o.frequency.exponentialRampToValueAtTime(460, w + 0.18);
-      g.gain.setValueAtTime(0.0001, w);
-      g.gain.linearRampToValueAtTime(0.11, w + 0.045);
-      g.gain.exponentialRampToValueAtTime(0.0001, w + 0.18);
-      o.connect(g); g.connect(mg); o.start(w); o.stop(w + 0.19);
-    } else if (ev.type === "check" || ev.type === "ripple") {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "triangle";
-      const b = 660 + (ev.pitchBoost || 0);
-      o.frequency.setValueAtTime(b, w);
-      o.frequency.exponentialRampToValueAtTime(b * 1.25, w + 0.06);
-      g.gain.setValueAtTime(0.0001, w);
-      g.gain.linearRampToValueAtTime(0.22, w + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, w + 0.09);
-      o.connect(g); g.connect(mg); o.start(w); o.stop(w + 0.1);
-    } else if (ev.type === "chime") {
-      [587.33, 880].forEach((freq, idx) => {
-        const s = w + idx * 0.11;
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "triangle"; o.frequency.setValueAtTime(freq, s);
-        g.gain.setValueAtTime(0.0001, s);
-        g.gain.linearRampToValueAtTime(0.19, s + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, s + 0.34);
-        o.connect(g); g.connect(mg); o.start(s); o.stop(s + 0.36);
-      });
-    }
-  }
-
-  function loop(now) {
-    const dt = Math.min(0.05, (now - lastPerf) / 1000);
-    lastPerf = now;
-    if (playing) {
-      curT += dt;
-      if (curT >= TOTAL) { curT = 0; lastIdx = -1; }
-      renderFrame(curT);
-      for (let i = lastIdx + 1; i < SFX.length; i++) {
-        if (SFX[i].time <= curT) { lastIdx = i; playSfx(SFX[i]); } else break;
-      }
-      requestAnimationFrame(loop);
-    }
-  }
-  renderFrame(0);
-  if (playing) {
-    requestAnimationFrame(loop);
-  }
-
-  window.addEventListener("pointerdown", initAudio, { once: true });
-  $("btn-sound").onclick = initAudio;
-  $("btn-play").onclick = function() {
-    initAudio();
-    playing = !playing;
-    this.textContent = playing ? "Pause" : "Play";
-    if (playing) { lastPerf = performance.now(); requestAnimationFrame(loop); }
-  };
-  $("btn-restart").onclick = function() {
-    initAudio();
-    curT = 0; lastIdx = -1;
-    const wasStopped = !playing;
-    playing = true;
-    $("btn-play").textContent = "Pause";
-    renderFrame(0);
-    if (wasStopped) { lastPerf = performance.now(); requestAnimationFrame(loop); }
-  };
-})();
+let t0 = performance.now(), last = 0;
+function loop(now) {
+  requestAnimationFrame(loop); /* schedule first so the visuals never stop, whatever happens below */
+  const t = ((now - t0) / 1000) % DUR;
+  if (t < last) last = -1;
+  try { if (IOSSound.ready()) sounds.forEach(([st, k]) => { if (st > last && st <= t) IOSSound[k](); }); } catch (err) { console.warn('sound:', err); }
+  last = t;
+  renderAtTime(t);
+}
+/* sound starts automatically; if the browser blocks it, the first touch/click/key anywhere unlocks it */
+try { IOSSound.init(); } catch (err) { console.warn('sound:', err); }
+['pointerdown','touchstart','keydown'].forEach(ev => addEventListener(ev, () => { try { IOSSound.init(); } catch (err) {} }, {passive:true}));
+renderAtTime(0);
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
