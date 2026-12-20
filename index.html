@@ -2,160 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Why Talent Quits First — Glass Reel</title>
+<meta name="claude:search" content="A 48-second vertical motion-graphics reel, 'Why Talent Quits First', by Digital.Amna, in an iOS glass style: translucent frosted-looking cards with bright edge highlights over a deep indigo, blue and pink gradient. Six shots answer a chain of 'but why?' questions and end with a Comment TALENT call to action. Tap to play with sound; also drivable frame by frame for video rendering.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Why Smart People Stay Broke — Digital.Amna</title>
-<meta name="claude:search" content="A 48-second vertical motion-graphics reel in an editorial night-mode style about why smart people stay broke. Left-aligned big type, six shots, a staircase of planning steps, a fear-score odometer and a Follow button, with sound effects from sound.js.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
 <style>
-:root{--bg:#0B0B0F;--card:#16161C;--card2:#1E1E26;--line:rgba(255,255,255,.08);--indigo:#6E7BFF;--amber:#FFB84D;--coral:#FF453A;--tx:#F5F5F7;--tx2:#8E8E93;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:-apple-system,"SF Pro Display",Inter,"Helvetica Neue",system-ui,sans-serif}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden;transform-origin:0 0;color:var(--tx)}
-.shot{position:absolute;inset:0;visibility:hidden;opacity:0}
-.e{position:absolute;opacity:0;will-change:transform,opacity;box-sizing:border-box;left:90px;width:900px}
-.eye{top:200px;font:600 30px var(--mono);letter-spacing:6px;color:var(--tx2);text-transform:uppercase}
-.eye b{color:var(--indigo);font-weight:700}
-.h1{font-size:128px;font-weight:800;line-height:1.02;letter-spacing:-5px}
-.h1 em{font-style:normal;color:var(--amber)}
-.li{height:130px;border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:46px;font-weight:600}
-.li small{font:600 28px var(--mono);color:var(--indigo);width:90px;flex:none;letter-spacing:2px}
-.li.bad{color:var(--coral)}.li.bad small{color:var(--coral)}
-.st{height:150px;border-left:8px solid var(--amber);padding-left:40px;display:flex;align-items:center;font-size:48px;font-weight:600;line-height:1.15}
-.step{height:120px;width:560px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 36px;font-size:46px;font-weight:700}
-.step small{font:600 26px var(--mono);color:var(--indigo);margin-right:26px}
-.step.x{color:var(--amber);border:2px solid var(--amber);background:rgba(255,184,77,.08);font-size:42px}
-.step.x small{color:var(--amber)}
-.pct{font-size:380px;font-weight:800;letter-spacing:-14px;line-height:1;font-variant-numeric:tabular-nums}
-.track{height:24px;border-radius:12px;background:var(--card2);overflow:hidden}
-#fill{width:100%;height:100%;background:var(--indigo);transform-origin:0 50%;transform:scale3d(0,1,1);will-change:transform}
-.badge{width:520px;height:116px;border-radius:20px;background:rgba(255,184,77,.1);border:2px solid var(--amber);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:700}
-.k{font-size:132px;font-weight:800;letter-spacing:-5px;line-height:1.02}
-.cta{height:520px;background:var(--card);border:1px solid var(--line);border-left:10px solid var(--indigo);border-radius:20px;display:flex;align-items:center;padding:0 60px;font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1.05}
-.btn{width:480px;height:130px;border-radius:24px;background:var(--indigo);overflow:hidden;font-size:54px;font-weight:700;color:#fff}
-.btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.b2{background:var(--amber);color:#0B0B0F;opacity:0}
-.ripple{position:absolute;left:90px;top:1130px;width:480px;height:130px;border-radius:24px;border:5px solid var(--indigo);opacity:0;will-change:transform,opacity;box-sizing:border-box}
-.capw{bottom:180px;left:0;width:1080px;text-align:center}
-.cap{display:inline-block;white-space:nowrap;font-size:40px;font-weight:600;padding:28px 46px;border-radius:24px;background:rgba(22,22,28,.96);border:1px solid var(--line)}
-.cap b{color:var(--indigo);font-weight:800}
-#top{position:absolute;top:84px;left:90px}
-#top div{display:inline-flex;align-items:center;gap:16px;padding:18px 34px;border-radius:60px;background:rgba(22,22,28,.96);border:1px solid var(--line);font-size:32px;font-weight:700}
-#top i{width:16px;height:16px;border-radius:50%;background:var(--indigo)}
+:root{--ink:#0B0F2A;--blue:#0A84FF;--green:#30D158;--red:#FF453A;--mute:rgba(255,255,255,.62)}
+html,body{margin:0;height:100%;background:#05071A;overflow:hidden}
+#wrap{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);overflow:hidden;cursor:pointer}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;color:#fff;font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;
+background:radial-gradient(900px 900px at 12% 10%,rgba(110,70,255,.95),transparent 62%),radial-gradient(950px 950px at 95% 38%,rgba(10,132,255,.8),transparent 62%),radial-gradient(1050px 1050px at 15% 96%,rgba(255,79,163,.7),transparent 62%),radial-gradient(700px 700px at 88% 92%,rgba(48,209,200,.45),transparent 62%),var(--ink)}
+.a{position:absolute;opacity:0;will-change:transform,opacity;box-sizing:border-box;pointer-events:none}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.27),rgba(255,255,255,.08));border:1.5px solid rgba(255,255,255,.4);border-radius:46px;box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(255,255,255,.05),0 28px 56px rgba(0,0,25,.38);display:flex;align-items:center}
+.hd{font-weight:800;letter-spacing:-4px}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--blue);margin-right:22px;flex:none;box-shadow:0 0 0 6px rgba(10,132,255,.28)}
+.row{height:170px;padding:0 52px;font-size:50px;font-weight:700;letter-spacing:-.5px}
+.tile{height:250px;justify-content:center;text-align:center;font-size:46px;font-weight:700;padding:0 24px;line-height:1.15;letter-spacing:-.5px}
+#cap{position:absolute;left:0;width:1080px;bottom:180px;display:flex;justify-content:center}
+#pill{background:linear-gradient(135deg,rgba(18,20,48,.78),rgba(18,20,48,.58));border:1.5px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 20px 40px rgba(0,0,25,.4);color:#fff;height:112px;padding:0 44px;border-radius:56px;display:flex;align-items:center;white-space:nowrap;font-size:36px;font-weight:600;opacity:0;will-change:transform,opacity}
+#pill .h{background:var(--blue);color:#fff;padding:2px 16px;border-radius:30px;margin:0 4px}
+.f{position:absolute;inset:0;background:var(--green);border-radius:20px;transform-origin:0 0;transform:scaleX(0);will-change:transform}
+.rip{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:#fff;opacity:0;will-change:transform,opacity}
+#go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.9);color:#0B0F2A;font:700 20px Inter,system-ui,sans-serif;padding:16px 28px;border-radius:40px;z-index:5;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="stage"><div id="top"><div><i></i>Digital.Amna</div></div></div>
-<script src="sound.js"></script>
-<script>window.IOSSound = window.IOSSound || { init(){}, ready(){ return false; }, tap(){}, swish(){}, chime(){} };</script>
+<div id="wrap"><div id="stage"><div id="cap"><div id="pill"></div></div></div></div>
+<div id="go">Tap to play with sound</div>
 <script>
-const DUR = 48, SH = [[0,8],[8,16],[16,24],[24,32],[32,40],[40,48]];
-window.DURATION = DUR;
-const stage = document.getElementById('stage');
-const shots = SH.map(() => { const d = document.createElement('div'); d.className = 'shot'; stage.appendChild(d); return d; });
-const els = [], sounds = [];
-const snd = (t, k) => sounds.push([t, k]);
-function E(s, a, cls, css, html, d) {
-  const e = document.createElement('div');
-  e.className = 'e ' + cls; e.style.cssText = css; e.innerHTML = html || '';
-  e.dataset.a = a; e.dataset.d = d || .6;
-  shots[s].appendChild(e); els.push(e); return e;
-}
-/* eyebrows */
-['Setup','Twist 1','Twist 2','Twist 3','Reveal','Open loop'].forEach((t, i) =>
-  E(i, SH[i][0] + .1, 'eye', '', `<b>0${i + 1}</b> — ${t}`, .5));
+const st=document.getElementById("stage"),wrap=document.getElementById("wrap"),pill=document.getElementById("pill");
+const reg=[],ev=[];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sp=x=>x<=0?0:x>=1?1:1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2);
+function E(html,style,cls="card"){const d=document.createElement("div");d.className="a "+cls;d.style.cssText=style;d.innerHTML=html;st.appendChild(d);return d}
+function A(el,t0,t1,o={}){reg.push({el,t0,t1,dx:o.dx||0,dy:o.dy===undefined?44:o.dy,s:o.s||.94,d:o.d||.55});return el}
+const S=(t,type)=>ev.push({t,type});
 
-/* Shot 1 */
-E(0, .2, 'h1', 'top:290px', 'Smart People<br>Stay <em>Broke.</em>');
-['100 business ideas','Reads 3 books a week','Watches every podcast','Knows every strategy','Hasn’t started once'].forEach((t, i) => {
-  const a = .9 + i * .55;
-  E(0, a, 'li' + (i == 4 ? ' bad' : ''), `top:${760 + i * 140}px`, `<small>0${i + 1}</small>${t}`); snd(a, 'tap');
+/* Brand pill */
+A(E('<i class="dot" style="background:var(--green);box-shadow:0 0 0 6px rgba(48,209,88,.28);width:18px;height:18px;margin-right:18px"></i>Digital.Amna',"left:90px;top:96px;height:76px;padding:0 36px;font-size:32px;font-weight:700;border-radius:38px"),0,999,{dy:-30,d:.4});
+
+/* SHOT 1 */
+A(E("Why Talent<br>Quits First.","left:90px;top:230px;width:900px;font-size:136px;line-height:1.04","hd"),.15,7.5,{dy:60,d:.6});
+["Gifted at 12","Effortless at 16","Praised for natural ability","Never had to struggle","Quits at 22"].forEach((tx,i)=>{
+  const last=i==4,t0=.75+i*.55;
+  A(E('<i class="dot"'+(last?' style="background:var(--red);box-shadow:0 0 0 6px rgba(255,69,58,.3)"':"")+'></i>'+tx,"left:90px;top:"+(560+i*196)+"px;width:900px;height:170px;padding:0 52px;font-size:46px;font-weight:600;letter-spacing:-.5px"+(last?";border-color:rgba(255,69,58,.8);background:linear-gradient(135deg,rgba(255,69,58,.45),rgba(255,69,58,.15))":"")),t0,7.6,{dx:-70,dy:0});
+  S(t0,"tap");
 });
-/* Shot 2 */
-E(1, 8.2, 'h1', 'top:290px', 'Because<br>They <em>Think.</em>');
-['Thinking feels like progress','Planning feels like action','Ideas feel like results'].forEach((t, i) => {
-  const a = 9.4 + i * 1.1;
-  E(1, a, 'st', `top:${780 + i * 200}px`, t); snd(a, 'tap');
+
+/* SHOT 2 */
+S(8,"swish");
+A(E("Because Talent<br>Never Struggles.","left:90px;top:260px;width:900px;font-size:114px;line-height:1.06","hd"),8.15,15.6,{dy:60,d:.6});
+["No struggle = no grit","No grit = no resilience","No resilience = no comeback"].forEach((tx,i)=>{
+  const t0=9.7+i*1.6;
+  A(E(tx,"left:90px;top:"+(720+i*210)+"px;width:900px;"+(i==2?"border-color:rgba(48,209,88,.85);background:linear-gradient(135deg,rgba(48,209,88,.45),rgba(48,209,88,.14));":""),"card row"),t0,15.6,{dx:70,dy:0});
+  S(t0,"tap");
 });
-/* Shot 3: staircase */
-['Idea','Plan','Research','More research','Still planning','??? (Execution)'].forEach((t, i) => {
-  const a = 17 + i * .9;
-  E(2, a, 'step' + (i == 5 ? ' x' : ''), `left:${90 + i * 80}px;top:${420 + i * 150}px`, `<small>0${i + 1}</small>${t}`); snd(a, 'tap');
+
+/* SHOT 3 */
+S(16,"swish");
+A(E("Winning hides<br>the weakness.","left:90px;top:260px;width:900px;font-size:114px;line-height:1.06","hd"),16.15,23.6,{dy:60,d:.6});
+["Talent","Wins easy","Wins more","Never trains","Never struggles","???<br><span style='font-size:34px;font-weight:600'>(Struggle)</span>"].forEach((tx,i)=>{
+  const t0=16.9+i*.95,q=i==5;
+  A(E(tx,"left:"+(i%2?570:70)+"px;top:"+(620+Math.floor(i/2)*290)+"px;width:440px"+(q?";border:3px dashed rgba(255,120,100,.95);font-size:72px;font-weight:800;background:linear-gradient(135deg,rgba(255,69,58,.4),rgba(255,69,58,.12))":""),"card tile"),t0,23.6,{dy:40,s:.9});
+  S(t0,"tap");
 });
-/* Shot 4 */
-E(3, 24.2, 'eye', 'top:420px;color:#F5F5F7', 'Fear Score');
-E(3, 24.4, 'pct', 'top:500px', '<span id="pct">0%</span>');
-E(3, 24.6, 'track', 'top:960px', '<div id="fill"></div>');
-E(3, 29.6, 'badge', 'top:1080px', '✓ Perfectionist'); snd(29, 'chime'); snd(29.6, 'chime');
-/* Shot 5 */
-E(4, 32.3, 'k', 'top:520px', 'Smart People<br>Don’t Fail.'); snd(32.3, 'tap');
-E(4, 35.2, 'k', 'top:900px;color:#FFB84D', 'They Just<br>Don’t Start.'); snd(35.2, 'tap');
-/* Shot 6 */
-E(5, 40.3, 'cta', 'top:420px', 'The One Action<br>That Breaks It.', .7); snd(40.4, 'tap');
-E(5, 41.5, 'btn', 'top:1130px', '<span>Follow</span><span id="b2" class="b2">✓ Following</span>');
-const rip = document.createElement('div'); rip.className = 'ripple'; shots[5].appendChild(rip);
-snd(44.5, 'chime');
 
-/* Captions: one line, bottom pill, one highlighted word */
-['Smart people stay broke. <b>Why?</b>',
- 'Because thinking feels like <b>progress</b>. But why isn’t it?',
- 'Because planning isn’t <b>action</b>. So why don’t they start?',
- 'Because they’re afraid it won’t be <b>perfect</b>. So what breaks the fear?',
- 'Smart people don’t <b>fail.</b> They just don’t start.',
- 'What’s the one <b>action</b> that breaks it? Comment <b>SMART</b> — free checklist.'
-].forEach((h, i) => { const c = E(i, SH[i][0] + (i ? 1.2 : 3.4), 'capw', '', `<span class="cap">${h}</span>`, .5); c.dataset.v = 1; });
-SH.slice(1).forEach(s => snd(s[0], 'swish'));
-document.querySelectorAll('.cap').forEach(c => { let f = 40; while (c.offsetWidth > 980 && f > 20) c.style.fontSize = (--f) + 'px'; });
+/* SHOT 4 */
+S(24,"swish");
+A(E("","left:90px;top:540px;width:900px;height:780px"),24.15,31.6,{dy:50});
+A(E("Fragility Score","left:90px;top:620px;width:900px;text-align:center;font-size:50px;font-weight:600;color:var(--mute)",""),24.3,31.6,{dy:30});
+const num=A(E("0%","left:90px;top:710px;width:900px;text-align:center;font-size:290px;line-height:1.1;font-weight:800;letter-spacing:-12px","hd"),24.45,31.6,{dy:30,s:.9});
+const trk=A(E('<div class="f"></div>',"left:170px;top:1100px;width:740px;height:36px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.3)",""),24.6,31.6,{dy:20});
+const fill=trk.firstChild;
+A(E("✓ Untrained","left:330px;top:1190px;width:420px;height:96px;justify-content:center;font-size:42px;font-weight:700;border-radius:48px;color:#8DF2A8;border-color:rgba(48,209,88,.85);background:linear-gradient(135deg,rgba(48,209,88,.4),rgba(48,209,88,.12))"),29.5,31.6,{dy:20,s:.8});
+S(29.05,"chime");S(29.6,"chime");
 
-/* Deterministic renderer */
-const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const spring = x => x >= 1 ? 1 : x <= 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(10 * x);
-const P = document.getElementById('pct'), F = document.getElementById('fill'), B2 = document.getElementById('b2');
+/* SHOT 5 */
+S(32,"swish");
+A(E("Talent Wins<br>Early.","left:90px;top:470px;width:900px;font-size:164px;line-height:1.02;color:rgba(255,255,255,.55)","hd"),32.15,39.6,{dx:-60,dy:0,s:.85,d:.7});
+A(E("Grit Wins<br>Always.","left:90px;top:950px;width:900px;font-size:190px;line-height:1.02;color:#5EE585","hd"),34.6,39.6,{dx:60,dy:0,s:.8,d:.8});
+S(34.6,"tap");
 
-function draw(t) {
-  t = cl(t, 0, DUR);
-  shots.forEach((s, i) => {
-    const [a, b] = SH[i], on = t >= a && t < b;
-    s.style.visibility = on ? 'visible' : 'hidden';
-    s.style.opacity = on ? Math.min(i ? cl((t - a) / .25) : 1, cl((b - t) / .25)) : 0;
-  });
-  els.forEach(e => {
-    const x = (t - e.dataset.a) / e.dataset.d, p = spring(x), m = (1 - p) * 60;
-    e.style.opacity = cl(x * 4);
-    e.style.transform = e.dataset.v ? `translate3d(0,${m}px,0)` : `translate3d(${-m}px,0,0)`;
-  });
-  const o = cl((t - 25) / 4), v = 1 - Math.pow(1 - o, 3);
-  P.textContent = Math.round(v * 100) + '%';
-  F.style.transform = `scale3d(${v},1,1)`;
-  B2.style.opacity = cl((t - 44.5) / .2);
-  const r = cl((t - 44.5) / .8);
-  rip.style.opacity = r > 0 && r < 1 ? .6 * (1 - r) : 0;
-  rip.style.transform = `translate3d(0,0,0) scale(${1 + r * .5})`;
+/* SHOT 6 */
+S(40,"swish");
+A(E("The One Habit<br>That Builds Grit.","left:90px;top:420px;width:900px;height:430px;justify-content:center;text-align:center;font-size:104px;line-height:1.06;font-weight:800;letter-spacing:-3px","card"),40.15,999,{dy:60,d:.6});
+const btn=A(E('<span id="fl">Follow</span><div class="rip"></div>',"left:280px;top:1000px;width:520px;height:140px;border-radius:70px;background:linear-gradient(180deg,#3FA0FF,#0A84FF);border-color:rgba(255,255,255,.55);color:#fff;font-size:52px;font-weight:700;justify-content:center;overflow:hidden","card"),41.2,999,{dy:30,s:.85});
+const fl=btn.firstChild,rip=btn.lastChild;
+S(44.5,"tap");S(44.65,"chime");
+
+const caps=[
+[.5,7.7,'Why do the gifted <span class="h">quit</span> first?'],
+[8.4,11.8,'Because talent never <span class="h">struggles</span>.'],[12,15.7,'But why does that <span class="h">matter</span>?'],
+[16.4,19.8,'Because winning hides the <span class="h">weakness</span>.'],[20,23.7,'So why do they <span class="h">quit</span> when they lose?'],
+[24.4,27.8,'Because they’ve never <span class="h">trained</span>.'],[28,31.7,'So what do they never <span class="h">learn</span>?'],
+[32.4,35.6,'Talent wins <span class="h">early.</span>'],[35.8,39.7,'<span class="h">Grit</span> wins always.'],
+[40.4,44.2,'What’s the one <span class="h">habit</span> that builds grit?'],[44.4,48.5,'Comment <span class="h">TALENT</span> — free checklist.']
+];
+let capIdx=-2;
+
+function draw(t){
+  for(const r of reg){
+    const a=clamp((t-r.t0)/r.d),b=clamp((t-r.t1)/.35),e=sp(a),s=r.s+(1-r.s)*e;
+    r.el.style.opacity=clamp(a*3)*(1-b);
+    r.el.style.transform="translate3d("+(r.dx*(1-e))+"px,"+(r.dy*(1-e)-26*b)+"px,0) scale("+s+")";
+  }
+  const v=clamp((t-25)/4),k=v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;
+  num.textContent=Math.round(100*k)+"%";
+  num.style.color=k>=1?"#FF6B5E":"#fff";
+  fill.style.transform="scaleX("+k+")";
+  const txt=t>=44.5?"✓ Following":"Follow";if(fl.textContent!==txt)fl.textContent=txt;
+  const u=clamp((t-44.5)/.8);
+  rip.style.opacity=u>0&&u<1?.4*(1-u):0;
+  rip.style.transform="translate3d(0,0,0) scale("+(u*5)+")";
+  const i=caps.findIndex(c=>t>=c[0]&&t<c[1]);
+  if(i!==capIdx){capIdx=i;pill.innerHTML=i<0?"":caps[i][2]}
+  if(i<0){pill.style.opacity=0}else{
+    const c=caps[i],age=t-c[0],e=sp(age/.4);
+    pill.style.opacity=clamp(age*6)*clamp((c[1]-t)/.2);
+    pill.style.transform="translate3d(0,"+(30*(1-e))+"px,0) scale("+(.94+.06*e)+")";
+  }
 }
 
-/* The preview loop only runs when nothing else is driving the timeline.
-   As soon as a renderer calls renderAtTime(t), the loop (and its clock) stops,
-   so frames are exactly t seconds apart, never double speed. */
-let driven = /[?&](render|preview=0)/.test(location.search);
-window.renderAtTime = t => { driven = true; draw(t); };
-
-function fit() {
-  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
-  stage.style.transform = `translate3d(${(innerWidth - 1080 * s) / 2}px,${(innerHeight - 1920 * s) / 2}px,0) scale(${s})`;
+/* Audio */
+let ac,bus;
+function initAudio(){
+  if(ac)return;
+  try{
+    ac=new(window.AudioContext||window.webkitAudioContext)();
+    const ls=ac.createBiquadFilter();ls.type="lowshelf";ls.frequency.value=220;ls.gain.value=2;
+    const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7000;
+    bus=ac.createGain();bus.gain.value=.55;bus.connect(ls);ls.connect(lp);lp.connect(ac.destination);
+  }catch(e){ac=null}
 }
-addEventListener('resize', fit); fit();
-
-let t0 = performance.now(), last = 0;
-function loop(now) {
-  requestAnimationFrame(loop);
-  if (driven) return;
-  const t = ((now - t0) / 1000) % DUR;
-  if (t < last) last = -1;
-  try { if (IOSSound.ready()) sounds.forEach(([st, k]) => { if (st > last && st <= t) IOSSound[k](); }); } catch (err) { console.warn('sound:', err); }
-  last = t;
-  draw(t);
+function tone(type,f0,f1,t0,dur,vol){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(bus);o.start(t0);o.stop(t0+dur+.03);
 }
-try { IOSSound.init(); } catch (err) { console.warn('sound:', err); }
-['pointerdown','touchstart','keydown'].forEach(ev => addEventListener(ev, () => { try { IOSSound.init(); } catch (err) {} }, { passive: true }));
-draw(0);
-requestAnimationFrame(loop);
+function fx(type){
+  if(!ac)return;const n=ac.currentTime;
+  if(type==="tap"){tone("sine",880,320,n,.04,.5);tone("triangle",880,320,n,.04,.2)}
+  else if(type==="swish"){tone("triangle",180,460,n,.18,.35)}
+  else{tone("sine",587.33,587.33,n,.55,.3);tone("sine",880,880,n+.12,.75,.3)}
+}
+
+/* Clock: the internal preview loop stops as soon as an external renderer calls renderAtTime(t) */
+const DURATION=48;
+let T=1.4,playing=false,started=false,external=false,last=0;
+window.DURATION=DURATION;
+window.renderAtTime=function(t){external=true;playing=false;draw(t)};
+
+function frame(ts){
+  if(!external){
+    if(playing){
+      let prev=T;T+=Math.min(.05,(ts-last)/1000);
+      if(T>=DURATION){T-=DURATION;prev=-1}
+      for(const e of ev)if(e.t>prev&&e.t<=T)fx(e.type);
+    }
+    draw(T);
+  }
+  last=ts;requestAnimationFrame(frame);
+}
+function fit(){
+  const w=wrap.clientWidth,h=wrap.clientHeight,s=Math.min(w/1080,h/1920);
+  st.style.transform="translate3d("+(w-1080*s)/2+"px,"+(h-1920*s)/2+"px,0) scale("+s+")";
+}
+function begin(){
+  started=true;initAudio();if(ac&&ac.state==="suspended")ac.resume();
+  T=0;playing=true;document.getElementById("go").style.display="none";
+}
+wrap.addEventListener("click",()=>{if(!started)begin();else playing=!playing});
+addEventListener("resize",fit);fit();
+
+/* ?t=12.5 = one frame, ?render = external control, ?autoplay = start without a tap */
+const q=new URLSearchParams(location.search);
+document.getElementById("go").style.display=(q.has("t")||q.has("render"))?"none":"block";
+if(q.has("t")){window.renderAtTime(parseFloat(q.get("t"))||0)}
+else if(q.has("render")){external=true;draw(0)}
+else if(q.has("autoplay")){started=true;T=0;playing=true;document.getElementById("go").style.display="none"}
+requestAnimationFrame(ts=>{last=ts;frame(ts)});
 </script>
 </body>
 </html>
